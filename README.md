@@ -1,3 +1,6 @@
+## 0.0.46 — OPTIMISATIO (candidat partiel)
+Atlas actualisé uniquement sur changement de projection ou de contexte, réutilisation des géométries de fronts stables, qualité adaptative optionnelle et instrumentation CPU/FPS. Voir `docs/OPTIMISATIO.md` et `tests/optimisatio-browser.py`.
+
 ## 0.0.45 — MEMORIA (candidat partiel)
 Bibliothèque regroupée par monde, sauvegardes automatiques isolées, points nommés, exports SHA-256 et journal RESONANCE conservé. Rupture autorisée avec les anciennes sauvegardes. 147 tests ARKHÉ, campagne locale de 1185 exécutions sans échec, quatre formats Chromium DOM ; IndexedDB réel bloqué par la politique de navigation. Voir `docs/MEMORIA.md`.
 

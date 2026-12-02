@@ -350,5 +350,7 @@
   "domFailed": "Ordre non confirmé",
   "memoriaExport": "Exporter le point",
   "memoriaAgents": "Agents du checkpoint",
-  "memoriaJournal": "Interventions"
+  "memoriaJournal": "Interventions",
+  "perfAuto": "Auto (adaptatif)",
+  "perfCPU": "CPU rendu"
 }

@@ -23,10 +23,12 @@ export function mountOculus(doc,{focus,fronts}){
  svg.setAttribute('role','img');svg.setAttribute('data-aria','oculusAtlas');svg.setAttribute('viewBox','0 0 100 100');svg.setAttribute('class','oculus-map');
  for(const id of GROUPS){const option=el('option',{value:id,'data-i':id==='all'?'oculusAll':id==='human'?'oculusHuman':'species-'+id});group.append(option);}
  label.append(toggle,el('span',{'data-i':'oculusFronts'}));controls.append(group,groupFocus,site,siteFocus,label);root.append(summary,controls,svg,legend,detail);doc.getElementById('imperium-observation').append(root);
- let view=null,t=k=>k,blocked=true,privateView=true,model=atlasModel(null),lastSites='';
+ let view=null,t=k=>k,blocked=true,privateView=true,model=atlasModel(null),lastSites='',lastView=null,lastGroup=null,lastLocale=null,lastPrivate=null,localeToken=null,lastToken=null;
  function redraw(){
-  model=atlasModel(privateView?null:view,group.value);const rows=model.sites,signature=JSON.stringify(rows.map(s=>[s.key,t('oculus-'+s.kind),s.id,s.availableG,s.medium]));if(signature!==lastSites){const old=site.value;site.replaceChildren();for(const s of rows){const o=el('option',{value:s.key});o.textContent=`${t('oculus-'+s.kind)} · ${s.id}${s.availableG===null?'':' · '+s.availableG+' g'}`;site.append(o);}if(rows.some(s=>s.key===old))site.value=old;lastSites=signature;}
+  const visibleView=privateView?null:view,dirty=visibleView!==lastView||group.value!==lastGroup||t!==lastLocale||privateView!==lastPrivate||localeToken!==lastToken;
+  if(dirty){model=atlasModel(visibleView,group.value);lastView=visibleView;lastGroup=group.value;lastLocale=t;lastPrivate=privateView;lastToken=localeToken;}const rows=model.sites;
   groupFocus.disabled=blocked||!model.group.length;siteFocus.disabled=blocked||!rows.length;group.disabled=blocked;site.disabled=blocked||!rows.length;toggle.disabled=blocked;
+  if(!dirty)return;const signature=JSON.stringify(rows.map(s=>[s.key,t('oculus-'+s.kind),s.id,s.availableG,s.medium]));if(signature!==lastSites){const old=site.value;site.replaceChildren();for(const s of rows){const o=el('option',{value:s.key});o.textContent=`${t('oculus-'+s.kind)} · ${s.id}${s.availableG===null?'':' · '+s.availableG+' g'}`;site.append(o);}if(rows.some(s=>s.key===old))site.value=old;lastSites=signature;}
   detail.textContent=privateView?'':`${t('oculusGroup')} : ${model.group.length}/${model.actors.length} · ${t('oculusSite')} : ${rows.length}`;svg.replaceChildren();const frame=frameBounds([...model.actors,...rows]);if(!frame)return;
   const points=[...model.actors,...rows],span=Math.max(8,...points.map(p=>2*Math.max(Math.abs(p.x-frame.x),Math.abs(p.z-frame.z))))*1.12;svg.setAttribute('viewBox',`${frame.x-span/2} ${frame.z-span/2} ${span} ${span}`);const chosen=new Set(model.group.map(a=>a.key));
   function mark(p,color,r,description){const n=doc.createElementNS(ns,'circle');for(const [k,v] of Object.entries({cx:p.x,cy:p.z,r:span*r,fill:color}))n.setAttribute(k,String(v));const title=doc.createElementNS(ns,'title');title.textContent=description;n.append(title);svg.append(n);}
@@ -34,5 +36,5 @@ export function mountOculus(doc,{focus,fronts}){
   for(const a of model.actors)mark(a,chosen.has(a.key)?'#ffe4a3':'#9eac9d',.007,`${a.species} #${a.id} · ${a.action??''}`);
  }
  group.addEventListener('change',redraw);groupFocus.addEventListener('click',()=>{if(!blocked){const f=frameBounds(model.group);if(f)focus(f);}});siteFocus.addEventListener('click',()=>{if(!blocked){const s=model.sites.find(s=>s.key===site.value);if(s)focus(frameBounds([s]));}});toggle.addEventListener('change',()=>{if(!blocked)fronts(toggle.checked);});
- return Object.freeze({sync(next,translate,subjective,busy){view=next;if(t!==translate){t=translate;lastSites='';}root.hidden=subjective;privateView=subjective;blocked=subjective||busy||!view;redraw();}});
+ return Object.freeze({sync(next,translate,subjective,busy,token=translate){view=next;localeToken=token;if(t!==translate){t=translate;lastSites='';}root.hidden=subjective;privateView=subjective;blocked=subjective||busy||!view;redraw();}});
 }
