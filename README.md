@@ -1,3 +1,6 @@
+## 0.0.45 — MEMORIA (candidat partiel)
+Bibliothèque regroupée par monde, sauvegardes automatiques isolées, points nommés, exports SHA-256 et journal RESONANCE conservé. Rupture autorisée avec les anciennes sauvegardes. 147 tests ARKHÉ, campagne locale de 1185 exécutions sans échec, quatre formats Chromium DOM ; IndexedDB réel bloqué par la politique de navigation. Voir `docs/MEMORIA.md`.
+
 ## 0.0.44 — DOMINIUM (candidat partiel)
 Console de liaison native, commandes motrices avec propriétaire d'entrée exclusif, retour à l'observation après rupture ou libération confirmée. Aucune nouvelle capacité native. Voir `docs/DOMINIUM.md`.
 

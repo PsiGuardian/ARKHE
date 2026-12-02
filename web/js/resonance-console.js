@@ -29,6 +29,7 @@ export class InterventionLog{
   const row={kind,tick:v.tick,id:r.id??r.eventId??null,...(kind==='wave'?{cost:r.cost,components:[...r.components],targets:r.version===3?null:r.targetIds?.length??null,quota:r.version===3?r.quota:null}:{})};
   this.#rows.push(row);if(this.#rows.length>this.#limit)this.#rows.shift();return true;
  }
+ restore(rows){this.#rows=structuredClone(rows.slice(-this.#limit));}
  rows(){return structuredClone(this.#rows);}
 }
 export function mountResonance(doc,changed){
@@ -49,5 +50,5 @@ export function mountResonance(doc,changed){
   for(const s of model.shapes){const color=s.kind==='draft'?'#dcc38c':'#82c4ca',attrs={fill:s.kind==='draft'?'#dcc38c22':'none',stroke:color,'stroke-width':1.5,'vector-effect':'non-scaling-stroke',...(s.kind==='draft'?{'stroke-dasharray':'4 3'}:{})};if(s.radius===0)node('circle',{...attrs,cx:s.origin.x,cy:s.origin.z,r:size*.009});else if(s.aperture===360)node('circle',{...attrs,cx:s.origin.x,cy:s.origin.z,r:s.radius});else node('path',{...attrs,d:sectorPath(s.origin,s.radius,s.direction,s.aperture)});}
   for(const a of model.actors){const n=node('circle',{cx:a.x,cy:a.z,r:size*(a.selected?.012:.007),fill:a.target||a.selected?'#ffe4a3':'#9eac9d',stroke:a.selected?'#fff':'none','stroke-width':1,'vector-effect':'non-scaling-stroke'}),title=doc.createElementNS(ns,'title');title.textContent='#'+a.id;n.append(title);}
  }
- return Object.freeze({filters:()=>({query:search.value,availableOnly:available.checked}),count:(n,total,ready,t)=>{count.textContent=`${n}/${total} · ${ready} ${t('resonanceExecutable')}`;},reset:()=>log.reset(),record:(kind,result)=>log.record(kind,result),render(model,t,hidden){draw(hidden?{actors:[],shapes:[]}:model);list.replaceChildren(...(hidden?[]:log.rows().reverse().map(r=>el('li',{},`T${r.tick} · ${t('resonanceLog-'+r.kind)}${r.components?' · '+r.components.join(' + '):''}${r.cost!==undefined?' · '+r.cost+' E':''}${r.id?' · '+r.id:''}`))));}});
+ return Object.freeze({filters:()=>({query:search.value,availableOnly:available.checked}),count:(n,total,ready,t)=>{count.textContent=`${n}/${total} · ${ready} ${t('resonanceExecutable')}`;},reset:()=>log.reset(),rows:()=>log.rows(),restore:rows=>log.restore(rows),record:(kind,result)=>log.record(kind,result),render(model,t,hidden){draw(hidden?{actors:[],shapes:[]}:model);list.replaceChildren(...(hidden?[]:log.rows().reverse().map(r=>el('li',{},`T${r.tick} · ${t('resonanceLog-'+r.kind)}${r.components?' · '+r.components.join(' + '):''}${r.cost!==undefined?' · '+r.cost+' E':''}${r.id?' · '+r.id:''}`))));}});
 }
