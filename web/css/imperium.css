@@ -1,0 +1,16 @@
+/* IMPERIUM: layout only; original command controls and their admission remain native. */
+header .imperium-context{display:flex;flex-wrap:wrap;gap:4px 12px;color:var(--gold);font-size:12px;font-variant-numeric:tabular-nums}
+footer.imperium{gap:5px;max-height:min(46dvh,460px);overflow:hidden;grid-template-rows:auto auto minmax(0,1fr);background:linear-gradient(180deg,#19251ef5,#111a15f7);padding:6px max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));}
+.imperium-time{display:flex;gap:4px;align-items:center;justify-content:center;flex-wrap:wrap}
+.imperium-time button{flex:0 1 auto;min-width:52px;min-height:36px}.imperium-time select{min-height:36px}
+.imperium-time #fastNote{flex-basis:100%;text-align:center}
+.imperium-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.imperium-nav button{min-width:0;min-height:40px;padding:4px;font-size:clamp(11px,1.3vw,14px);border-color:#7e795677;background:#1c2a22;color:var(--gold);overflow-wrap:anywhere;letter-spacing:.015em}
+.imperium-nav button[aria-expanded=true]{background:#4b402a;border-color:#dcc38c;color:#ffe4a3;box-shadow:inset 0 -2px #dcc38c}
+.imperium-body{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-color:#74664b #152019;border-top:1px solid var(--line);padding:6px 2px 2px}
+.imperium-panel{display:grid;gap:8px;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.imperium-panel select,.imperium-panel input,.imperium-panel progress{max-width:100%}.imperium-panel input[type=number]{width:90px}
+.imperium-panel #resonancePanel p{font-size:13px;margin:6px 0}.imperium-panel #resonancePanel .actions{margin:4px 0}
+.imperium[data-imperium-collapsed=true]{grid-template-rows:auto auto}
+@media(max-width:600px){.imperium-nav{grid-template-columns:repeat(3,minmax(0,1fr))}header .imperium-context{font-size:11px}footer.imperium{max-height:48dvh}}
+@media(max-height:450px) and (orientation:landscape){footer.imperium{max-height:none;min-height:0}.imperium-nav{grid-template-columns:repeat(3,minmax(0,1fr))}.imperium-nav button{min-height:32px}.imperium-time button,.imperium-time select{min-height:32px}#game:has(footer.imperium[data-imperium-collapsed=true]){grid-template-columns:minmax(0,1fr) min(32%,260px)}}

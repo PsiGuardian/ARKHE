@@ -1,3 +1,6 @@
+## 0.0.40 — IMPERIUM (candidat partiel)
+Centre de commande repliable à six espaces, horloge persistante, contexte natif, navigation clavier et restrictions de vue subjective. Déplacement des contrôles DOM existants, sans modification de simulation ni de sauvegarde. 95 tests historiques avant modification, 99 tests Node après ; 4 formats Chromium DOM validés. Recette WebGL/Worker/IndexedDB bloquée par la politique de navigation locale. Voir `docs/IMPERIUM.md` et `tests/imperium-browser.py`.
+
 ## 0.0.37 — ANATOMIA : observatoire utilisant les identifiants régionaux fournis par ZETA, assets inchangés.
 
 ## W15-B.2 — INQUISITIO (candidat partiel)

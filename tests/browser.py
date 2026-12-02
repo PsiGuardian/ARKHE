@@ -23,13 +23,14 @@ try:
             page.on('pageerror',lambda e: errors.append(str(e)));page.on('request',lambda r: remote.append(r.url) if not r.url.startswith(BASE) and not r.url.startswith('blob:') else None)
             page.goto(BASE);page.wait_for_function("document.querySelector('#notice').hidden",timeout=30000)
             assert page.locator('canvas').count()==1
+            page.locator('#imperium-tab-observation').click()
             page.locator('#individual').select_option(index=1);assert page.locator('[data-mode=follow]').get_attribute('aria-pressed')=='true'
             page.locator('#inspect').click();assert page.locator('#inspector').is_visible();page.locator('#archive').click();page.wait_for_function("!document.querySelector('#report').hidden")
             page.locator('[data-mode=eyes]').click();assert page.locator('#selection').is_hidden();assert page.locator('#inspector').is_hidden();assert page.locator('#influence').is_hidden()
             page.locator('#step').click();page.wait_for_function("!document.querySelector('#step').disabled")
             page.locator('[data-mode=shoulder]').click();page.locator('[data-mode=free]').click();assert page.locator('#individual').is_visible()
-            page.locator('#lang').select_option('en');page.wait_for_function("document.documentElement.lang === 'en'")
-            assert page.locator('#individual').get_attribute('aria-label')=='Individual';assert page.locator('#reset').inner_text()=='New world'
+            page.locator('#imperium-tab-world').click();page.locator('#lang').select_option('en');page.wait_for_function("document.documentElement.lang === 'en'")
+            assert page.locator('#individual').get_attribute('aria-label')=='Individual';page.locator('#imperium-tab-archives').click();assert page.locator('#reset').inner_text()=='New world'
             assert page.locator('#viewport').bounding_box()['height']>0
             assert not errors,errors;assert not remote,remote
             print(f'{width}x{height}: real rendering and OCULUS controls PASS');page.close()

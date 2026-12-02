@@ -308,5 +308,13 @@
   "causa-tree": "Arbre",
   "causa-rock": "Rocher",
   "causa-near": "Site initial",
-  "causa-far": "Site distant"
+  "causa-far": "Site distant",
+  "commandCentre": "Centre de commande",
+  "command-world": "Monde",
+  "command-observation": "Observer",
+  "command-influence": "Influence",
+  "command-incarnation": "Incarner",
+  "command-chronicles": "Chroniques",
+  "command-archives": "Archives",
+  "commandTarget": "Cible"
 }

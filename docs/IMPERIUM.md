@@ -27,3 +27,6 @@ AETAS est confié au développeur 3 ; les travaux natifs HYDROS, MORPHOS et ZETA
 - FR/EN complets, navigation clavier, retour du focus, réduction du panneau, portrait/paysage ; viewport utilisable en permanence.
 - Exécuter les suites existantes et les nouveaux tests UI ; documenter séparément les recettes interactives réellement effectuées et celles restant à faire.
 - Publier nos lots cohérents directement sur main, sans force-push. En cas de conflit, relire la tête et coordonner avant écriture. Pour toute modification runtime : versionnement conforme à UPDATE_RULES, synchronisation des pins et du manifeste d'intégrité dans COUPLING. Ne pas modifier les versions des frameworks sans nécessité.
+
+## Livraison 0.0.40 — candidat partiel
+Six espaces repliables, temps permanent, contexte énergie/cible natif, traduction FR/EN et focus restauré. Montage par déplacement des contrôles existants, aucune nouvelle commande de simulation. Tests Node 99/99 et DOM Chromium 4 formats (1080×620, 390×844, 844×390, 320×568). Le navigateur local interdit la navigation HTTP ; recette WebGL complète, appareil tactile, performance, reprise réelle et validation intégrée restent à confirmer. AETAS et les moteurs natifs non modifiés.
