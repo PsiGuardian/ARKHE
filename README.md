@@ -76,6 +76,11 @@ Tant que l'Arche demeurera.
 
 ## État du développement
 
+
+### Plan de développement client — LUDUS
+
+[Plan opérationnel ARKHÉ](docs/INFINITAS-ARKHE-DEVELOPPEMENT.md) : FLUIDITAS 0.0.49, puis PORTALIS à TACTILIS pour la première boucle G0 ; préparation parallèle des interfaces MIMESIS/CHOREIA et ARTIFEX, activation sur ports natifs qualifiés. Les 110 exigences INFINITAS restent au registre. Version runtime et pins inchangés.
+
 ### INFINITAS — cahier des charges transversal R1
 
 Le programme d'émergence ouverte complète CIVILIS : perception, analogies, compositions corporelles et matérielles, préférences, culture, jeux, son et histoire. [Cahier des charges complet](docs/INFINITAS.md) · [Registre des 110 exigences et états natifs/COUPLING/ARKHÉ](docs/INFINITAS-REGISTRE.md). Les statuts distinguent le code existant des candidats et de la recette en jeu ; aucune version native ni capacité nouvelle n'est imposée par ce document.

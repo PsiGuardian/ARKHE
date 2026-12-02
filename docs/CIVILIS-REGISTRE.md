@@ -146,3 +146,6 @@ Pour tout lot, compléter : date, version réelle et cible, état, commits ARKH�
 Publication client partielle : mode explicite `?morphos=1`, flux REPRESENTATION v1, rendu humain procédural exclusivement 3D, NATURA v2 sur les modèles historiques. [Rapport](INTEGRATIO.md). Ne pas cocher CIV-002, CIV-003 ou CIV-009 sans recette interactive complète. Versions officielles inchangées ; dépendances et manifeste synchronisés dans COUPLING séparément.
 ## INFINITAS — référentiel transversal R1
 Publication documentaire du [cahier des charges](INFINITAS.md) et du [registre des 110 exigences](INFINITAS-REGISTRE.md) : photographie des têtes natives, capacité existante/candidate, action COUPLING et travail client, critère d'acceptation. Aucune version runtime, pin, validation CIVILIS ou test nouveau revendiqué. Conserver les reliquats existants.
+
+## Préparation LUDUS — 3 décembre 2026
+[Plan de développement client](INFINITAS-ARKHE-DEVELOPPEMENT.md) publié : FLUIDITAS 0.0.49 puis 0.0.50–55 pour G0, préparation des interfaces G2/G3 en parallèle. Aucune promotion de lot ni recette, version 0.0.48 et pins inchangés. Conserver les reliquats IDENTITAS/INTEGRATIO et PERTURBATIO candidat non monté.

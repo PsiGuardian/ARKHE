@@ -52,3 +52,6 @@ Lire [docs/CIVILIS.md](docs/CIVILIS.md), [docs/CIVILIS-ARCHITECTURE.md](docs/CIV
 
 ## INFINITAS — exigences transversales
 Consulter [docs/INFINITAS.md](docs/INFINITAS.md) et [docs/INFINITAS-REGISTRE.md](docs/INFINITAS-REGISTRE.md). Conserver la séparation des autorités, l'ouverture des compositions, la perception locale, la distinction hypothèse/reçu/observation/apprentissage et les refus. Ne jamais programmer une correspondance objet nommé → comportement ou technologie garantie. Réutiliser les ports propriétaires, intégrer sous COUPLING après qualification ; ARKHÉ ne simule pas les fonctions natives. Les états initiaux du registre ne valent pas acceptation. Actualiser les preuves par ID, sans imposer les versions des frameworks. INFINITAS complète CIVILIS et VITA, ne les remplace pas.
+
+## Phase de développement ARKHÉ — LUDUS
+Lire [le plan opérationnel client](docs/INFINITAS-ARKHE-DEVELOPPEMENT.md). Premier lot FLUIDITAS 0.0.49 (FLU-01..10), ensuite jalons CIVILIS 0.0.50–55 pour G0. Les demandes ARC-C01..10 sont à contractualiser avec COUPLING, pas des API existantes. Préparer les interfaces créatives en parallèle, sans activer de simulation de remplacement. Ne promouvoir les ports et pins qu'après qualification ; distinguer aperçus, hypothèses, reçus et résultats observés. Conserver INFINITAS, CIVILIS, VITA et la responsabilité des moteurs.

@@ -141,3 +141,6 @@ ARKHÉ : poursuivre FLUIDITAS et LUDUS sans attendre tous les moteurs, raccourci
 
 ## 11. Gouvernance, livraison et suivi
 Le [registre INFINITAS](INFINITAS-REGISTRE.md) est la matrice officielle de travail documentaire de cette proposition. Chaque lot doit citer les IDs satisfaits, preuves natives, commit et version du port, test d'intégration, projection ARKHÉ, recette utilisateur, limites et prochain travail. Ne pas cocher un critère sur simple déclaration. Promouvoir successivement prototype isolé, candidat natif, candidat couplé, runtime intégré, recette en jeu ; ne pas confondre ces étapes. Publication progressive sur main, sans branche de travail ni force-push, vérification de HEAD et préservation du travail d'autrui. Les frameworks demeurent autonomes et établissent leurs propres versions. Aucune modification runtime ou pins par cette publication. Les statuts sont à réauditer à chaque livraison.
+
+## 12. Phase opérationnelle du client ARKHÉ
+Voir [INFINITAS-ARKHE-DEVELOPPEMENT.md](INFINITAS-ARKHE-DEVELOPPEMENT.md) pour les lots G0, FLU-01..10, demandes ARC-C01..10 et préparation parallèle des interfaces créatives. Ce plan conserve les versions CIVILIS et ne change pas les exigences natives.
