@@ -139,3 +139,5 @@ Pour tout lot, compléter : date, version réelle et cible, état, commits ARKH�
 - 2026-12-02 — Synchronisation de la composition de référence : ZETA 1.20.0 ASSOCIATIO et COUPLING 0.4.0 TEMPORIS ; ARKHÉ reste 0.0.48. Métadonnées générées du client seulement ; les nouveaux parcours opt-in ne sont pas activés par le jeu, aucun critère de recette CIVILIS supplémentaire n'est déclaré validé. Vérification du workspace par COUPLING.
 
 - 2026-12-02 — Synchronisation de la composition de référence : ZETA 1.21.0 EXPERIMENTUM et COUPLING 0.5.0 TRANSACTIO ; ARKHÉ reste 0.0.48. Métadonnées générées seulement. Aucun nouveau parcours expérimental ni journal physique durable n'est activé dans le jeu ; aucun nouveau critère CIVILIS déclaré validé.
+
+- 2026-12-02 — Synchronisation de la composition de référence : ZETA 1.22.0 PRAEVISIO et COUPLING 0.6.0 CAUSALITAS ; ARKHÉ reste 0.0.48. Métadonnées générées seulement. Aucun nouveau parcours prédictif ni graphe privé n'est activé dans le jeu ; aucun nouveau critère CIVILIS déclaré validé.
