@@ -84,7 +84,10 @@ Le développement vise une première alpha stratégique jouable (0.1.0) puis les
 - [Registre vivant des lots, preuves et critères de jouabilité](docs/CIVILIS-REGISTRE.md)
 - [Matrice des responsabilités et contrats — interdiction de duplication](docs/CIVILIS-ARCHITECTURE.md)
 
-Version runtime : **0.0.47 — STABILITAS**, recette utilisateur ouverte. Prochain lot cible : **0.0.48 — IDENTITAS**. Les futurs jalons sont des objectifs ; les frameworks conservent leurs propres versions et feuilles de route.
+Version runtime : **0.0.48 — IDENTITAS (candidat partiel)**, recette utilisateur ouverte et profils natifs différenciés attendus. FLUIDITAS 0.0.49 reste le prochain lot client indépendant. Les futurs jalons sont des objectifs ; les frameworks conservent leurs propres versions et feuilles de route.
+
+### 0.0.48 — IDENTITAS (candidat partiel)
+Identité biologique native visible dans les sélecteurs et le contexte, effectifs par sexe, repères 3D désactivables, masqués en vue optique humaine/animale. Modèles historiques inchangés ; refonte anatomique différenciée attendue de [MORPHOS#2](https://github.com/PsiGuardian/MORPHOS/issues/2). Voir [rapport IDENTITAS](docs/IDENTITAS.md).
 
 ### 0.0.47 — STABILITAS
 Correctifs demandés après la recette utilisateur d'OPTIMISATIO : sélecteurs stables pendant les ticks, commandes utilisateur prioritaires après l'opération automatique en cours, jauges réconciliées, humains uniquement 3D, interpolation continue et rotation lissée, pelage mammouth brun. Voir `docs/STABILITAS.md`.

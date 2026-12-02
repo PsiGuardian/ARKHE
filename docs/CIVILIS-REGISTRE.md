@@ -27,12 +27,12 @@ Dernier bilan rapporté STABILITAS : 161 tests ARKHÉ, 1199 exécutions toutes s
 - [ ] Conserver les reliquats AETAS et ARKHE#1 auprès de leurs propriétaires.
 
 ## Jalons futurs
-Tous les lots ci-dessous sont planifiés ; aucun résultat CIVILIS n'est revendiqué à la création du registre. Les dépendances de chaque lot doivent être auditées avant développement. IDENTITAS est le prochain lot prioritaire.
+Les lots sans preuve restent planifiés. Une publication partielle ne vaut pas recette. Les dépendances de chaque lot doivent être auditées avant développement. IDENTITAS a une première livraison client ; les profils morphologiques différenciés et la recette CIV-002 restent ouverts. FLUIDITAS est le prochain lot client indépendant.
 
 ### Cycle I — VITA LUDICA
 | Version cible | Lot | État | Preuves / blocages |
 |---|---|---|---|
-| 0.0.48 | IDENTITAS | À faire — prochain lot | Audit ZETA/MORPHOS/COUPLING requis |
+| 0.0.48 | IDENTITAS | Publié partiel ; anatomie en attente | [Rapport](IDENTITAS.md), [MORPHOS#2](https://github.com/PsiGuardian/MORPHOS/issues/2) |
 | 0.0.49 | FLUIDITAS | À faire | À documenter |
 | 0.0.50 | PORTALIS | À faire | À documenter |
 | 0.0.51 | CUSTOS | À faire | À documenter |
@@ -131,3 +131,5 @@ Pour tout lot, compléter : date, version réelle et cible, état, commits ARKH�
 
 ### Historique
 - 2026-12-02 — R1 : vision, catalogue d'expérimentations, timeline et responsabilités publiés à la demande du responsable. Aucun changement de code ni de version runtime ; aucun nouveau test exécuté pour cette publication documentaire. Base 0.0.47. Priorité IDENTITAS.
+
+- 2026-12-02 — IDENTITAS 0.0.48 : audit des pins et têtes natives, identité/repères client, 4 nouveaux tests ciblés réussis. Profils anatomiques différenciés : MORPHOS#2. Recette intégrale et CIV-002 ouvertes ; aucune nouvelle campagne intégrée complète. Voir [rapport](IDENTITAS.md).

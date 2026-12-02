@@ -1,3 +1,6 @@
+### 0.0.48 — IDENTITAS (candidat partiel)
+Identité biologique native visible dans les sélecteurs et le contexte, effectifs par sexe, repères 3D désactivables, masqués en vue optique humaine/animale. Modèles historiques inchangés ; refonte anatomique différenciée attendue de [MORPHOS#2](https://github.com/PsiGuardian/MORPHOS/issues/2). Voir [rapport IDENTITAS](docs/IDENTITAS.md).
+
 ### 0.0.47 — STABILITAS
 Correctifs demandés après la recette utilisateur d'OPTIMISATIO : sélecteurs stables pendant les ticks, commandes utilisateur prioritaires après l'opération automatique en cours, jauges réconciliées, humains uniquement 3D, interpolation continue et rotation lissée, pelage mammouth brun. Voir `docs/STABILITAS.md`.
 

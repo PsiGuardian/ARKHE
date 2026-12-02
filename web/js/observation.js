@@ -79,3 +79,10 @@ export function timePlan(rate,settled){
 
 export function motorNeighbor(grid,cell,direction){const {width,height}=grid;if(!Number.isInteger(cell)||cell<0||cell>=width*height)return null;const x=cell%width,z=Math.floor(cell/width);return ({north:z>0?cell-width:null,south:z<height-1?cell+width:null,west:x>0?cell-1:null,east:x<width-1?cell+1:null})[direction]??null;}
 export function accessibleItems(inventory,actor){if(!actor)return [];return inventory.filter(i=>i.holder===actor.agentId||i.location?.cell===actor.cell&&Math.hypot(i.location.x-actor.x,i.location.z-actor.z)<=1.2*(actor.vita?.growth??1));}
+
+// Read-only identity presentation. Missing native sex stays unknown.
+export const IDENTITY_COLORS=Object.freeze({male:0x73c9cf,female:0xc2a1ed,unknown:0xa0aaa1,selected:0xe9c15b});
+export function identitySex(actor){const s=actor?.vita?.sex;return s==='female'||s==='male'?s:'unknown';}
+export function identityLabel(actor,t){return `#${actor.agentId} · ${t('identity-'+identitySex(actor))}`;}
+export function identityCounts(actors){const counts={male:0,female:0,unknown:0};for(const actor of actors)counts[identitySex(actor)]++;return counts;}
+export function identityMarker(actor,{selected=false,enabled=true,subjective=false}={}){return subjective?null:selected?'selected':enabled?identitySex(actor):null;}

@@ -352,5 +352,10 @@
   "memoriaAgents": "Checkpoint agents",
   "memoriaJournal": "Interventions",
   "perfAuto": "Auto (adaptive)",
-  "perfCPU": "Render CPU"
+  "perfCPU": "Render CPU",
+  "identityMarkers": "3D markers",
+  "identity-male": "Male",
+  "identity-female": "Female",
+  "identity-unknown": "Unknown",
+  "identity-selected": "Selection"
 }
