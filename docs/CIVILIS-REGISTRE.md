@@ -33,7 +33,7 @@ Les lots sans preuve restent planifiés. Une publication partielle ne vaut pas r
 | Version cible | Lot | État | Preuves / blocages |
 |---|---|---|---|
 | 0.0.48 | IDENTITAS | Publié partiel ; anatomie en attente | [Rapport](IDENTITAS.md), [MORPHOS#2](https://github.com/PsiGuardian/MORPHOS/issues/2) |
-| 0.0.49 | FLUIDITAS | À faire | À documenter |
+| 0.0.49 | FLUIDITAS | Développement partiel, non distribué | [FLUIDITAS A](FLUIDITAS-A.md) : instrumentation ; recette et pins ouverts |
 | 0.0.50 | PORTALIS | À faire | À documenter |
 | 0.0.51 | CUSTOS | À faire | À documenter |
 | 0.0.52 | AESTHETICA | À faire | À documenter |

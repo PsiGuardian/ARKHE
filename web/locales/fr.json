@@ -366,5 +366,14 @@
   "morphosPhase": "Phase native",
   "morphosDamage": "Dommage natif",
   "morphosMechanicsUnavailable": "Mécanique régionale indisponible",
-  "morphosNote": "Enveloppes graphiques, non volumes tissulaires mesurés. — : indisponible."
+  "morphosNote": "Enveloppes graphiques, non volumes tissulaires mesurés. — : indisponible.",
+  "perfProfile": "profil",
+  "perf-frame": "Intervalle entre images",
+  "perf-draw": "Soumission du rendu (CPU)",
+  "perf-foregroundWait": "Attente commande joueur",
+  "perf-backgroundWait": "Attente tâche de fond",
+  "perf-foregroundJob": "Tâche joueur complète",
+  "perf-backgroundJob": "Tâche de fond complète",
+  "perf-nativeRoundTrip": "Aller-retour port natif",
+  "perf-projection": "Projection et interface"
 }

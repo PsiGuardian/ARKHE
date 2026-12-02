@@ -28,7 +28,8 @@ export class CommandGate{
  }
 }
 export class SessionSlot{
- #current=null;#candidate=null;#closed=false;#inFlight=false;
+ #current=null;#candidate=null;#closed=false;#inFlight=false;#diagnostics=null;
+ setDiagnostics(metrics){this.#diagnostics=metrics;}
  get ready(){return !this.#closed&&!!this.#current;}
  get closed(){return this.#closed;}
  async replace(open,prepare,apply){
@@ -46,7 +47,7 @@ export class SessionSlot{
  }
  async invoke(method,...args){
   const current=this.#current;if(!this.ready||this.#candidate||this.#inFlight)throw Error('Session unavailable');
-  this.#inFlight=true;try{const result=await current.host[method](...args);
+  this.#inFlight=true;try{const start=this.#diagnostics?.mark();let result;try{result=await current.host[method](...args);}finally{this.#diagnostics?.elapsed('nativeRoundTrip',start);}
    if(this.#closed||current!==this.#current)throw Error('Session expired');return result;
   }finally{this.#inFlight=false;}
  }

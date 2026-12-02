@@ -366,5 +366,14 @@
   "morphosPhase": "Native phase",
   "morphosDamage": "Native damage",
   "morphosMechanicsUnavailable": "Regional mechanics unavailable",
-  "morphosNote": "Visual envelopes, not measured tissue volumes. —: unavailable."
+  "morphosNote": "Visual envelopes, not measured tissue volumes. —: unavailable.",
+  "perfProfile": "profile",
+  "perf-frame": "Frame interval",
+  "perf-draw": "Render submission (CPU)",
+  "perf-foregroundWait": "Foreground wait",
+  "perf-backgroundWait": "Background wait",
+  "perf-foregroundJob": "Foreground job",
+  "perf-backgroundJob": "Background job",
+  "perf-nativeRoundTrip": "Native port round trip",
+  "perf-projection": "Projection and interface"
 }
