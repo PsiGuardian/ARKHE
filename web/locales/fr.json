@@ -141,7 +141,7 @@
   "domGround": "au sol",
   "domControlling": "Incarnation active",
   "domAvailable": "Liaison établie",
-  "domEyeNote": "Incarnation : maintenir les flèches ou les touches ZQSD/WASD ; commandes tactiles également.",
+  "domEyeNote": "Incarnation : flèches ou ZQSD/WASD lorsque la scène a le focus ; maintenir une direction tactile. Quitter la commande conserve la liaison ; libérer la rompt.",
   "domCommitted": "Commande exécutée",
   "phase-motor": "Commande motrice",
   "phase-manipulation": "Action physique",
@@ -341,5 +341,11 @@
   "oculusLegend": "Or : groupe sélectionné · gris : autres individus · cyan : eau · vert : nourriture · brun : carcasse. Positions observées, nord en haut.",
   "oculus-water": "Eau",
   "oculus-food": "Nourriture",
-  "oculus-carcass": "Carcasse"
+  "oculus-carcass": "Carcasse",
+  "domLinkTitle": "État de la liaison Ω",
+  "domNoLink": "Aucune liaison observable",
+  "domLinkProgress": "Progression native",
+  "domLastEnd": "Dernière fin de liaison",
+  "domAccepted": "Ordre accepté par le moteur",
+  "domFailed": "Ordre non confirmé"
 }

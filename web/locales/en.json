@@ -141,7 +141,7 @@
   "domGround": "on ground",
   "domControlling": "Embodied control",
   "domAvailable": "Link established",
-  "domEyeNote": "Embodiment: hold arrow keys or WASD; touch controls also available.",
+  "domEyeNote": "Incarnation: arrow keys or WASD/ZQSD with the scene focused; hold a touch direction. Exit control retains the link; release ends it.",
   "domCommitted": "Command executed",
   "phase-motor": "Motor command",
   "phase-manipulation": "Physical action",
@@ -341,5 +341,11 @@
   "oculusLegend": "Gold: selected group · grey: other individuals · cyan: water · green: food · brown: carcass. Observed positions, north up.",
   "oculus-water": "Water",
   "oculus-food": "Food",
-  "oculus-carcass": "Carcass"
+  "oculus-carcass": "Carcass",
+  "domLinkTitle": "Ω link status",
+  "domNoLink": "No observable link",
+  "domLinkProgress": "Native progress",
+  "domLastEnd": "Last link termination",
+  "domAccepted": "Order accepted by the engine",
+  "domFailed": "Order not confirmed"
 }

@@ -1,3 +1,6 @@
+## 0.0.44 — DOMINIUM (candidat partiel)
+Console de liaison native, commandes motrices avec propriétaire d'entrée exclusif, retour à l'observation après rupture ou libération confirmée. Aucune nouvelle capacité native. Voir `docs/DOMINIUM.md`.
+
 ## 0.0.43 — OCULUS (candidat partiel)
 Atlas des populations et ressources observées, cadrage ponctuel, lissage des caméras externes, affichage réglable des fronts 3D natifs. 133 tests ARKHÉ, dont 6 nouveaux, et quatre formats Chromium DOM validés. Voir `docs/OCULUS.md`.
 
