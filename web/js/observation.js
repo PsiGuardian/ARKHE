@@ -19,7 +19,7 @@ export class Observatory {
   const old=this.selected;const live=new Set(view.actors.map(a=>a.key));
   for(const key of this.#history.keys())if(!live.has(key))this.#history.delete(key);
   for(const a of view.actors){let h=this.#history.get(a.key);if(!h){h=[];this.#history.set(a.key,h);}const prev=h.at(-1);if(!prev||prev.action!==a.action||prev.cell!==a.cell){h.push({tick:view.tick,action:a.action,cell:a.cell});if(h.length>this.#limit)h.shift();}}
-  this.#view=structuredClone(view);
+  this.#view={worldId:view.worldId,tick:view.tick,actors:structuredClone(view.actors)};
   if(this.#key&&!this.selected){this.#losses.push({tick:view.tick,agentId:old?.agentId??null});if(this.#losses.length>this.#limit)this.#losses.shift();this.#key=null;this.#mode='free';return {lost:old?.agentId??null};}
   return {lost:null};
  }

@@ -6,7 +6,7 @@ web=Path(__file__).resolve().parents[1]/'web'
 html=re.sub(r'<script\b[^>]*>.*?</script>','',(web/'index.html').read_text(),flags=re.S)
 html=re.sub(r'<link\b[^>]*>','',html)
 css=(web/'css/main.css').read_text()+(web/'css/imperium.css').read_text()
-modules='\n'.join((web/'js'/p).read_text().replace('export const ','const ').replace('export function ','function ') for p in ['imperium.js','oculus-console.js'])
+modules='\n'.join((web/'js'/p).read_text().replace("import {syncChildren} from './performance.js';\n",'').replace('export const ','const ').replace('export function ','function ').replace('export class ','class ') for p in ['imperium.js','performance.js','oculus-console.js'])
 with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM','/usr/bin/chromium'),headless=True,args=['--no-sandbox'])
     for w,h in [(1080,620),(390,844),(844,390),(320,568)]:

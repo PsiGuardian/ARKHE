@@ -1,3 +1,6 @@
+### 0.0.47 — STABILITAS
+Correctifs demandés après la recette utilisateur d'OPTIMISATIO : sélecteurs stables pendant les ticks, commandes utilisateur prioritaires après l'opération automatique en cours, jauges réconciliées, humains uniquement 3D, interpolation continue et rotation lissée, pelage mammouth brun. Voir `docs/STABILITAS.md`.
+
 ## 0.0.46 — OPTIMISATIO (candidat partiel)
 Atlas actualisé uniquement sur changement de projection ou de contexte, réutilisation des géométries de fronts stables, qualité adaptative optionnelle et instrumentation CPU/FPS. Voir `docs/OPTIMISATIO.md` et `tests/optimisatio-browser.py`.
 

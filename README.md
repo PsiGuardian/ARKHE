@@ -76,6 +76,9 @@ Tant que l'Arche demeurera.
 
 ## État du développement
 
+### 0.0.47 — STABILITAS
+Correctifs demandés après la recette utilisateur d'OPTIMISATIO : sélecteurs stables pendant les ticks, commandes utilisateur prioritaires après l'opération automatique en cours, jauges réconciliées, humains uniquement 3D, interpolation continue et rotation lissée, pelage mammouth brun. Voir `docs/STABILITAS.md`.
+
 Le synopsis présente la vision du jeu à terme, et non une liste de capacités déjà implémentées. La technologie des ondes de l'Arche relève de la science-fiction ; les ondes Wi-Fi réelles ne possèdent pas les pouvoirs cognitifs décrits ici.
 
 Les notes techniques et les jalons historiques ci-dessous documentent les livraisons successives. Les descriptions anciennes ne constituent pas une spécification de compatibilité actuelle.

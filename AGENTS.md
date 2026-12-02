@@ -43,3 +43,6 @@ ZETA 1.16.0, HYDROS 1.0.11, MORPHOS 1.1.5, COUPLING 0.2.27, ARKHÉ 0.0.36. Profi
 
 ## W15-C.1-C — RHYTHMOS (candidat partiel)
 ZETA 1.17.0, HYDROS 1.0.13, MORPHOS 1.1.7, COUPLING 0.2.29, ARKHÉ 0.0.38. Profil `circulatio-v3` : oscillateurs attachés aux régions ANATOMIA, coût local conservatif VITALIS, résistance dynamique et gradient actif normalisé. 994 tests distincts réussis, sept nouveaux ; trois pilotes libres avec déficits/désynchronisations et déclin démographique. Pas de circuit fermé, de raccordement direct Ψ, de régénération ou de longévité démontrée. Nouvelle partie, v2 non migré. Les 226 obligations historiques et dix critères VITA demeurent applicables. Voir `docs/architecture/W15-C.1-C-RHYTHMOS.md`, `Coupling/contracts/circulatio-v3.md`, `docs/reports/W15-C.1-C/VALIDATION.md`.
+
+## STABILITAS — décision utilisateur
+Le rendu humain actif est exclusivement 3D à toutes les distances ; aucun basculement vers les sprites humains. Les atlas historiques restent des références privées ou des ressources de laboratoire, et le gardien conserve son sprite. Cette décision supplante les clauses antérieures de LOD humain hybride. Le GLB mammouth historique est conservé ; teinte brune des mèches au rendu.

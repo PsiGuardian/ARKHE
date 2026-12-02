@@ -52,3 +52,17 @@ export class SessionSlot{
  }
  close(){if(this.#closed)return;this.#closed=true;const current=this.#current,candidate=this.#candidate;this.#current=null;this.#candidate=null;candidate?.close();current?.close();}
 }
+
+// Background observation is not a foreground lock. One explicit player order can
+// wait for the already admitted native operation; no second order or auto tick can pass it.
+export class ClientCommandLane{
+ #gate;#background=null;#foreground=false;
+ constructor(gate){this.#gate=gate;}
+ get busy(){return this.#foreground||this.#gate.busy;}
+ get uiBusy(){return this.#foreground||this.#gate.busy&&!this.#background;}
+ async runBackground(fn){if(this.busy||this.#gate.closed)return {status:'busy'};const work=this.#gate.run(fn);this.#background=work;try{return await work;}finally{this.#background=null;}}
+ async runForeground(fn,changed=()=>{},canRun=()=>true){
+  if(this.#foreground||this.#gate.closed||this.#gate.busy&&!this.#background)return {status:'busy'};
+  this.#foreground=true;try{changed();if(this.#background)await this.#background;if(this.#gate.closed||!canRun())return {status:'closed'};return await this.#gate.run(fn);}finally{this.#foreground=false;if(!this.#gate.closed)changed();}
+ }
+}

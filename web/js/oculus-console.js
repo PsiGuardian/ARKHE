@@ -1,3 +1,4 @@
+import {syncChildren} from './performance.js';
 // Presentation-only world atlas. No command, navigation or territory inference.
 export const GROUPS=Object.freeze(['all','human','mammoth','wolf','bird','fish']);
 const point=p=>Number.isFinite(p?.x)&&Number.isFinite(p?.z);
@@ -28,7 +29,7 @@ export function mountOculus(doc,{focus,fronts}){
   const visibleView=privateView?null:view,dirty=visibleView!==lastView||group.value!==lastGroup||t!==lastLocale||privateView!==lastPrivate||localeToken!==lastToken;
   if(dirty){model=atlasModel(visibleView,group.value);lastView=visibleView;lastGroup=group.value;lastLocale=t;lastPrivate=privateView;lastToken=localeToken;}const rows=model.sites;
   groupFocus.disabled=blocked||!model.group.length;siteFocus.disabled=blocked||!rows.length;group.disabled=blocked;site.disabled=blocked||!rows.length;toggle.disabled=blocked;
-  if(!dirty)return;const signature=JSON.stringify(rows.map(s=>[s.key,t('oculus-'+s.kind),s.id,s.availableG,s.medium]));if(signature!==lastSites){const old=site.value;site.replaceChildren();for(const s of rows){const o=el('option',{value:s.key});o.textContent=`${t('oculus-'+s.kind)} · ${s.id}${s.availableG===null?'':' · '+s.availableG+' g'}`;site.append(o);}if(rows.some(s=>s.key===old))site.value=old;lastSites=signature;}
+  if(!dirty)return;const signature=JSON.stringify(rows.map(s=>[s.key,t('oculus-'+s.kind),s.id,s.availableG,s.medium]));if(signature!==lastSites){if(privateView)site.blur();syncChildren(site,...rows.map(s=>{const o=el('option',{value:s.key});o.textContent=`${t('oculus-'+s.kind)} · ${s.id}${s.availableG===null?'':' · '+s.availableG+' g'}`;return o;}));lastSites=signature;}
   detail.textContent=privateView?'':`${t('oculusGroup')} : ${model.group.length}/${model.actors.length} · ${t('oculusSite')} : ${rows.length}`;svg.replaceChildren();const frame=frameBounds([...model.actors,...rows]);if(!frame)return;
   const points=[...model.actors,...rows],span=Math.max(8,...points.map(p=>2*Math.max(Math.abs(p.x-frame.x),Math.abs(p.z-frame.z))))*1.12;svg.setAttribute('viewBox',`${frame.x-span/2} ${frame.z-span/2} ${span} ${span}`);const chosen=new Set(model.group.map(a=>a.key));
   function mark(p,color,r,description){const n=doc.createElementNS(ns,'circle');for(const [k,v] of Object.entries({cx:p.x,cy:p.z,r:span*r,fill:color}))n.setAttribute(k,String(v));const title=doc.createElementNS(ns,'title');title.textContent=description;n.append(title);svg.append(n);}

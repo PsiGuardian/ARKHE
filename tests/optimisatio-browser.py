@@ -11,7 +11,7 @@ def run(browser,source,optimized):
     web=source/'web'
     html=re.sub(r'<script\b[^>]*>.*?</script>','',(web/'index.html').read_text(),flags=re.S)
     html=re.sub(r'<link\b[^>]*>','',html)
-    modules='\n'.join((web/'js'/p).read_text().replace('export const ','const ').replace('export function ','function ') for p in ['imperium.js','oculus-console.js'])
+    modules='\n'.join((web/'js'/p).read_text().replace("import {syncChildren} from './performance.js';\n",'').replace('export const ','const ').replace('export function ','function ').replace('export class ','class ') for p in ['imperium.js','performance.js','oculus-console.js'])
     page=browser.new_page(viewport={'width':1080,'height':620});errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.set_content(html)
     page.add_script_tag(content=modules+"\nwindow.ui=mountImperium(document);window.atlas=mountOculus(document,{focus:()=>{},fronts:()=>{}});ui.show('observation');window.t=k=>k;")
     results=[]
