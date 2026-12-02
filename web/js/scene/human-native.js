@@ -54,3 +54,14 @@ export function createHumanNative(T,feed,scene){
  function remove(m){removeHeld(m);m.model.removeFromParent();}
  return {build,sync,draw,remove,beginFrame,endFrame,stats(){return {batches:[...batches.values()].filter(b=>b.used>0).length,instances:[...batches.values()].reduce((n,b)=>n+b.used,0),capacity:[...batches.values()].reduce((n,b)=>n+b.capacity,0)};},dispose(){for(const b of batches.values()){b.mesh.removeFromParent();b.mesh.dispose();}for(const g of geometries.values())g.dispose();material.dispose();batches.clear();geometries.clear();frameOpen=false;}};
 }
+
+// Read-only observatory: visual envelopes and native regional stocks are distinct.
+// A regional match requires the explicit native region ID, never array order alone.
+export function regionalObservation(projection,circulation,regionId){
+ const region=projection?.geometry?.observation?.regions?.find(r=>r.id===regionId);
+ if(!region)return null;
+ const n=circulation?.regionIds?.indexOf(regionId)??-1;
+ const exact=n>=0&&new Set(circulation.regionIds).size===circulation.regionIds.length;
+ const value=(xs)=>exact&&Array.isArray(xs)&&xs.length===circulation.regionIds.length&&Number.isFinite(xs[n])?xs[n]:null;
+ return {id:region.id,attachment:region.attachment,centerM:region.centerM,extentM:region.extentM,envelopeBoxM3:region.envelopeBoxM3,damagePpm:region.damagePpm??null,stockMicroReserve:value(circulation?.stocks),phaseIndex:value(circulation?.rhythm?.phase),physicalGeometry:null,mechanicalStatus:'unavailable'};
+}

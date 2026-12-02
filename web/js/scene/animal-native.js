@@ -15,7 +15,8 @@ export function createNativeAnimalMorphology(T,model,projection){
  function clear(m){if(m.clones){m.clones.geometry.dispose();for(const v of [].concat(m.clones.material))v.dispose();m.clones=null;}}
  function update(p){
   if(p?.visualAlgorithm!==2||p.asset.id!==projection.asset.id)throw Error('NATURA asset identity mismatch');
-  const key=JSON.stringify(p.visual);if(key===signature)return;
+  // Only fields consumed by the body deformation or tint affect this cache.
+  const {body,surface}=p.visual,key=JSON.stringify([body.centerM,body.sizeM,body.breadthScale,body.depthScale,body.ventralExpansionFraction??0,surface.linearRGBMultiplier]);if(key===signature)return;
   // Stage all clones before publishing; never deform an already deformed mesh.
   const staged=[];
   try{for(const m of meshes){const geometry=m.geometry.clone(),position=geometry.getAttribute('position'),v=new T.Vector3(),out={geometry,material:[]};staged.push(out);

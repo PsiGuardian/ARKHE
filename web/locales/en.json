@@ -358,5 +358,13 @@
   "identity-male": "Male",
   "identity-female": "Female",
   "identity-unknown": "Unknown",
-  "identity-selected": "Selection"
+  "identity-selected": "Selection",
+  "morphosObservatory": "MORPHOS — anatomical regions",
+  "morphosRegion": "Region",
+  "morphosEnvelope": "Geometric envelope",
+  "morphosStock": "Native stock (micro reserve points)",
+  "morphosPhase": "Native phase",
+  "morphosDamage": "Native damage",
+  "morphosMechanicsUnavailable": "Regional mechanics unavailable",
+  "morphosNote": "Visual envelopes, not measured tissue volumes. —: unavailable."
 }

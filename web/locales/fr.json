@@ -358,5 +358,13 @@
   "identity-male": "Masculin",
   "identity-female": "Féminin",
   "identity-unknown": "Non renseigné",
-  "identity-selected": "Sélection"
+  "identity-selected": "Sélection",
+  "morphosObservatory": "MORPHOS — régions anatomiques",
+  "morphosRegion": "Région",
+  "morphosEnvelope": "Enveloppe géométrique",
+  "morphosStock": "Stock natif (micro-points de réserve)",
+  "morphosPhase": "Phase native",
+  "morphosDamage": "Dommage natif",
+  "morphosMechanicsUnavailable": "Mécanique régionale indisponible",
+  "morphosNote": "Enveloppes graphiques, non volumes tissulaires mesurés. — : indisponible."
 }
