@@ -30,3 +30,6 @@ AETAS est confié au développeur 3 ; les travaux natifs HYDROS, MORPHOS et ZETA
 
 ## Livraison 0.0.40 — candidat partiel
 Six espaces repliables, temps permanent, contexte énergie/cible natif, traduction FR/EN et focus restauré. Montage par déplacement des contrôles existants, aucune nouvelle commande de simulation. Tests Node 99/99 et DOM Chromium 4 formats (1080×620, 390×844, 844×390, 320×568). Le navigateur local interdit la navigation HTTP ; recette WebGL complète, appareil tactile, performance, reprise réelle et validation intégrée restent à confirmer. AETAS et les moteurs natifs non modifiés.
+
+## Succession — CIVILIS (2 décembre 2026)
+Les sept premiers lots du cycle client ont reçu des livraisons partielles 0.0.40–0.0.46, suivies du correctif STABILITAS 0.0.47. Les reliquats de recette restent ouverts. La feuille de route active du jeu est désormais [CIVILIS](CIVILIS.md), avec [registre d'avancement](CIVILIS-REGISTRE.md) et [portes d'intégration](CIVILIS-ARCHITECTURE.md). Les règles historiques non supplantées restent applicables.

@@ -76,6 +76,16 @@ Tant que l'Arche demeurera.
 
 ## État du développement
 
+### CIVILIS — feuille de route active
+
+Le développement vise une première alpha stratégique jouable (0.1.0) puis les grandes époques jusqu'à 1.0.0. Le Veilleur doit pouvoir démontrer des manipulations physiques en incarnation, tandis que les civilisations apprennent et évoluent de manière autonome.
+
+- [Vision, catalogue complet d'expérimentations et timeline CIVILIS](docs/CIVILIS.md)
+- [Registre vivant des lots, preuves et critères de jouabilité](docs/CIVILIS-REGISTRE.md)
+- [Matrice des responsabilités et contrats — interdiction de duplication](docs/CIVILIS-ARCHITECTURE.md)
+
+Version runtime : **0.0.47 — STABILITAS**, recette utilisateur ouverte. Prochain lot cible : **0.0.48 — IDENTITAS**. Les futurs jalons sont des objectifs ; les frameworks conservent leurs propres versions et feuilles de route.
+
 ### 0.0.47 — STABILITAS
 Correctifs demandés après la recette utilisateur d'OPTIMISATIO : sélecteurs stables pendant les ticks, commandes utilisateur prioritaires après l'opération automatique en cours, jauges réconciliées, humains uniquement 3D, interpolation continue et rotation lissée, pelage mammouth brun. Voir `docs/STABILITAS.md`.
 
