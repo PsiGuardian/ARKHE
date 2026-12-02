@@ -1,3 +1,85 @@
+# ARKHÉ — End is Fatality
+
+*Ils apprendront à maîtriser le feu, à bâtir des empires, à sonder la matière et à comprendre les lois de l'Univers. Mais ils ne doivent jamais comprendre ce qui les observe.*
+
+## Synopsis
+
+Bien avant les premières civilisations, avant même que l'humanité ne puisse concevoir l'écriture, une structure énigmatique reposait déjà sur Terre : **l'Arche**.
+
+Vestige d'une intelligence dont l'origine demeure inconnue, l'Arche renferme une technologie capable d'interagir avec le vivant par l'intermédiaire d'ondes invisibles à l'œil nu. À l'image des ondes électromagnétiques utilisées par le Wi-Fi, elles se propagent dans l'environnement sans être directement perceptibles. Toutefois, dans l'univers d'ARKHÉ, cette technologie dépasse de loin les connaissances accessibles au public : elle permet d'interagir avec les mécanismes physiologiques, sensoriels et cognitifs des êtres vivants, notamment avec leurs rythmes cérébraux — delta, thêta, alpha, bêta et gamma.
+
+Vous êtes son Veilleur.
+
+Vous n'êtes ni humain, ni souverain, ni divinité. Votre existence est intimement liée à celle de l'Arche, et votre mission transcende toutes les époques : assurer sa pérennité.
+
+Face à vous, une humanité encore primitive évolue librement. Les êtres naissent, apprennent, expérimentent, transmettent leurs connaissances, s'unissent et se divisent. De leurs découvertes émergeront des cultures, des croyances, des institutions, des nations et, peut-être, des civilisations capables de rivaliser avec votre propre puissance.
+
+Il vous appartient de décider quelle relation entretenir avec elles.
+
+Favorisez leurs découvertes, améliorez leurs conditions de vie, inspirez leurs plus grands penseurs ou accompagnez-les vers un âge de prospérité. À l'inverse, troublez leurs perceptions, ridiculisez leurs dirigeants, provoquez des comportements absurdes et observez les conséquences imprévisibles de vos interventions.
+
+**Vous pouvez être leur bienfaiteur invisible, leur plus grande malédiction, ou les deux à la fois.**
+
+Mais chaque intervention laisse potentiellement une trace.
+
+Une anomalie inexpliquée peut devenir une observation. Plusieurs observations peuvent devenir une hypothèse. Une hypothèse transmise de génération en génération peut devenir une découverte scientifique.
+
+Et le jour où ils comprendront que leurs pensées, leurs comportements et certains événements de leur histoire ne leur appartiennent pas entièrement, ils commenceront à chercher le responsable.
+
+### Diviser pour demeurer invisible
+
+Une humanité unifiée pourrait consacrer l'ensemble de ses connaissances à percer les secrets de l'Arche.
+
+Une humanité divisée pourrait, au contraire, chercher l'origine de ses malheurs chez ses propres semblables.
+
+Exploitez les rivalités émergentes, les divergences culturelles, les ambitions politiques et les conflits de croyances. Entretenez le doute, détournez les soupçons et laissez les civilisations s'accuser mutuellement de phénomènes dont elles ignorent la véritable origine.
+
+Incarnez temporairement leurs dirigeants, influencez leurs décisions et tentez de faire basculer le cours de l'Histoire.
+
+Lorsque certaines découvertes menacent votre secret, vous pourrez chercher à isoler ceux qui en détiennent la connaissance, fragmenter leurs alliances ou précipiter leurs empires dans des conflits généralisés.
+
+Toutefois, rien ne garantit que vos manipulations produiront les résultats espérés.
+
+Une guerre pourrait détruire une civilisation, mais également accélérer ses progrès technologiques. Une persécution pourrait faire disparaître une connaissance, mais aussi transformer son détenteur en symbole. Une tentative de dissimulation pourrait devenir la preuve que vos adversaires recherchaient.
+
+Vos interventions pourraient ainsi engendrer la menace qu'elles devaient empêcher.
+
+### Le paradoxe du Veilleur
+
+Plus une civilisation se développe, plus elle devient fascinante à observer.
+
+Plus elle devient intelligente, plus elle devient dangereuse pour l'Arche.
+
+Vous pourrez accompagner l'humanité pendant des millénaires, préserver ses plus grandes réalisations et assister à l'émergence de connaissances que vous n'aviez pas anticipées.
+
+Mais si elle découvre votre existence et entreprend d'anéantir l'Arche, vous devrez agir avant qu'il ne soit trop tard.
+
+Quitte à réduire en cendres une civilisation que vous avez vous-même aidée à bâtir.
+
+Les générations passeront. Les empires disparaîtront. Les langues changeront. De nouvelles sociétés émergeront des vestiges des anciennes.
+
+Vous, vous demeurerez.
+
+Tant que l'Arche demeurera.
+
+---
+
+**ARKHÉ n'est pas un jeu dans lequel vous devez conquérir le monde.**
+
+**C'est un jeu dans lequel vous devez empêcher le monde de vous conquérir.**
+
+*Observez. Influencez. Dissimulez. Survivez.*
+
+**END IS FATALITY.**
+
+---
+
+## État du développement
+
+Le synopsis présente la vision du jeu à terme, et non une liste de capacités déjà implémentées. La technologie des ondes de l'Arche relève de la science-fiction ; les ondes Wi-Fi réelles ne possèdent pas les pouvoirs cognitifs décrits ici.
+
+Les notes techniques et les jalons historiques ci-dessous documentent les livraisons successives. Les descriptions anciennes ne constituent pas une spécification de compatibilité actuelle.
+
 ## 0.0.46 — OPTIMISATIO (candidat partiel)
 Atlas actualisé uniquement sur changement de projection ou de contexte, réutilisation des géométries de fronts stables, qualité adaptative optionnelle et instrumentation CPU/FPS. Voir `docs/OPTIMISATIO.md` et `tests/optimisatio-browser.py`.
 
