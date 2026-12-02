@@ -317,5 +317,17 @@
   "command-chronicles": "Chroniques",
   "command-archives": "Archives",
   "commandTarget": "Cible",
-  "tempusBusy": "Une commande est déjà en cours. Aucun nouvel ordre envoyé."
+  "tempusBusy": "Une commande est déjà en cours. Aucun nouvel ordre envoyé.",
+  "resonanceSearch": "Rechercher une onde",
+  "resonanceAvailable": "Disponibles seulement",
+  "resonanceMap": "Carte du ciblage",
+  "resonanceMapNote": "Or : devis (non émis) et cibles directes. Cyan : fronts actifs observés. Carte X/Z, nord en haut ; contacts futurs non prédits. Catalogue historique en français.",
+  "resonanceJournalTitle": "Journal des interventions confirmées",
+  "resonanceJournalNote": "64 dernières interventions de cette session d’observation ; effacé lors d’une restauration ou d’un nouveau monde.",
+  "resonanceLog-wave": "Émission",
+  "resonanceLog-waveCancel": "Annulation d’événement",
+  "resonanceLog-frontCancel": "Arrêt du front",
+  "resonanceNoMatch": "Aucune onde dans ce filtre.",
+  "resonanceAllFamilies": "Toutes les familles",
+  "resonanceFamily": "Famille d’ondes"
 }

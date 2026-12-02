@@ -317,5 +317,17 @@
   "command-chronicles": "Chronicles",
   "command-archives": "Archives",
   "commandTarget": "Target",
-  "tempusBusy": "A command is already in progress. No new request sent."
+  "tempusBusy": "A command is already in progress. No new request sent.",
+  "resonanceSearch": "Search waves",
+  "resonanceAvailable": "Available only",
+  "resonanceMap": "Targeting map",
+  "resonanceMapNote": "Gold: uncommitted quote and direct targets. Cyan: observed active fronts. X/Z map, north up; future contacts are not predicted. Historical catalogue in French.",
+  "resonanceJournalTitle": "Confirmed interventions",
+  "resonanceJournalNote": "Last 64 interventions of this observation session; cleared when restoring or starting a world.",
+  "resonanceLog-wave": "Emission",
+  "resonanceLog-waveCancel": "Event cancelled",
+  "resonanceLog-frontCancel": "Front stopped",
+  "resonanceNoMatch": "No waves match this filter.",
+  "resonanceAllFamilies": "All families",
+  "resonanceFamily": "Wave family"
 }

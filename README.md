@@ -1,3 +1,6 @@
+## 0.0.42 — RESONANCE (candidat partiel)
+Console de recherche et filtrage du catalogue, carte X/Z des devis et fronts actifs, journal borné des reçus confirmés. 120 références, 19 primitives natives disponibles sous conditions. Pas de nouvelle onde, de calcul des effets ou de modification du profil. 127 tests ARKHÉ, dont 8 nouveaux ; DOM Chromium sur quatre formats. Voir `docs/RESONANCE.md`.
+
 ## 0.0.41 — TEMPUS (candidat partiel)
 Horloge de simulation indépendante du rendu, admission exclusive des commandes, remplacement transactionnel de session, pause pendant calcul et suspension en arrière-plan. Aucun changement de profil natif. 119 tests ARKHÉ, dont 20 nouveaux ; campagne intégrée locale sans échec, recette navigateur complète encore ouverte. Voir `docs/TEMPUS.md`.
 
