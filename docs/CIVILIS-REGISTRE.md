@@ -141,3 +141,6 @@ Pour tout lot, compléter : date, version réelle et cible, état, commits ARKH�
 - 2026-12-02 — Synchronisation de la composition de référence : ZETA 1.21.0 EXPERIMENTUM et COUPLING 0.5.0 TRANSACTIO ; ARKHÉ reste 0.0.48. Métadonnées générées seulement. Aucun nouveau parcours expérimental ni journal physique durable n'est activé dans le jeu ; aucun nouveau critère CIVILIS déclaré validé.
 
 - 2026-12-02 — Synchronisation de la composition de référence : ZETA 1.22.0 PRAEVISIO et COUPLING 0.6.0 CAUSALITAS ; ARKHÉ reste 0.0.48. Métadonnées générées seulement. Aucun nouveau parcours prédictif ni graphe privé n'est activé dans le jeu ; aucun nouveau critère CIVILIS déclaré validé.
+
+## INTEGRATIO — candidat MORPHOS
+Publication client partielle : mode explicite `?morphos=1`, flux REPRESENTATION v1, rendu humain procédural exclusivement 3D, NATURA v2 sur les modèles historiques. [Rapport](INTEGRATIO.md). Ne pas cocher CIV-002, CIV-003 ou CIV-009 sans recette interactive complète. Versions officielles inchangées ; dépendances et manifeste synchronisés dans COUPLING séparément.

@@ -231,6 +231,7 @@
   "resonanceActiveEvents": "events",
   "resonanceCancel": "Cancel event",
   "humanProcedural": "Humans: MORPHOS primitives",
+  "humanNative": "Humans: MORPHOS v2 (3D, candidate)",
   "spectrumResultant": "Native resultant after composition (selected individual)",
   "spectrum-Ψ14": "Temporarily restricts recall of abstract knowledge, without deletion.",
   "spectrum-Χ10": "Favors admissible experiments.",
