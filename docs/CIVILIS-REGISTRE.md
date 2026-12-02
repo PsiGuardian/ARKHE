@@ -133,3 +133,5 @@ Pour tout lot, compléter : date, version réelle et cible, état, commits ARKH�
 - 2026-12-02 — R1 : vision, catalogue d'expérimentations, timeline et responsabilités publiés à la demande du responsable. Aucun changement de code ni de version runtime ; aucun nouveau test exécuté pour cette publication documentaire. Base 0.0.47. Priorité IDENTITAS.
 
 - 2026-12-02 — IDENTITAS 0.0.48 : audit des pins et têtes natives, identité/repères client, 4 nouveaux tests ciblés réussis. Profils anatomiques différenciés : MORPHOS#2. Recette intégrale et CIV-002 ouvertes ; aucune nouvelle campagne intégrée complète. Voir [rapport](IDENTITAS.md).
+
+- 2026-12-02 — Synchronisation de la composition de référence : ZETA 1.19.0 PERCEPTIO et COUPLING 0.3.0 CONTRACTUS ; ARKHÉ reste 0.0.48. Seules les métadonnées générées du client changent ; aucun port matériel ou perceptif n'est activé, aucun critère CIVILIS supplémentaire n'est déclaré validé. La preuve de compatibilité du nouveau workspace relève de COUPLING.
