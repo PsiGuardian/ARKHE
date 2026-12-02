@@ -1,0 +1,54 @@
+// Client time and session orchestration. No simulation state or physical laws.
+import {TIME_RATES,timePlan} from './observation.js';
+export const TICK_INTERVAL_MS=700;
+const validTime=now=>Number.isFinite(now)&&now>=0;
+export class SimulationClock{
+ #running=false;#rate=1;#due=0;#last=0;
+ get running(){return this.#running;}get rate(){return this.#rate;}
+ setRate(rate){if(!TIME_RATES.includes(rate))throw Error('Invalid time rate');this.#rate=rate;}
+ play(now){if(!validTime(now)||now<this.#last)throw Error('Invalid clock time');if(this.#running)return;this.#last=now;this.#due=now+TICK_INTERVAL_MS;this.#running=true;}
+ pause(){this.#running=false;}
+ poll(now,{busy=false,hidden=false,settled=false}={}){
+  if(hidden){this.pause();return null;}
+  if(!validTime(now)||now<this.#last)return null;this.#last=now;
+  if(!this.#running||busy||now<this.#due)return null;
+  const plan=timePlan(this.#rate,settled);if(!plan.ticks)return null;
+  // No catch-up debt: one bounded native request, even after a long stall.
+  this.#due=now+TICK_INTERVAL_MS;return plan;
+ }
+}
+export class CommandGate{
+ #busy=false;#closed=false;
+ get busy(){return this.#busy;}get closed(){return this.#closed;}
+ close(){this.#closed=true;}
+ async run(task,changed=()=>{}){
+  if(this.#closed)return {status:'closed'};if(this.#busy)return {status:'busy'};
+  this.#busy=true;try{changed();if(this.#closed)return {status:'closed'};return {status:'ok',value:await task()};}
+  finally{this.#busy=false;if(!this.#closed)changed();}
+ }
+}
+export class SessionSlot{
+ #current=null;#candidate=null;#closed=false;#inFlight=false;
+ get ready(){return !this.#closed&&!!this.#current;}
+ get closed(){return this.#closed;}
+ async replace(open,prepare,apply){
+  if(this.#closed||this.#candidate||this.#inFlight)throw Error('Session unavailable');
+  const next=open(),old=this.#current;this.#candidate=next;
+  try{
+   const result=await prepare(next.host);
+   if(this.#closed||this.#candidate!==next)throw Error('Session expired');
+   // Commit only after native init/restore has succeeded. A projection failure is fatal:
+   // it may already have changed the renderer, so do not pretend rollback succeeded.
+   try{apply(result);}catch(e){this.close();throw e;}
+   if(this.#closed||this.#candidate!==next)throw Error('Session expired');
+   this.#current=next;this.#candidate=null;old?.close();return result;
+  }catch(e){if(this.#candidate===next){this.#candidate=null;next.close();}throw e;}
+ }
+ async invoke(method,...args){
+  const current=this.#current;if(!this.ready||this.#candidate||this.#inFlight)throw Error('Session unavailable');
+  this.#inFlight=true;try{const result=await current.host[method](...args);
+   if(this.#closed||current!==this.#current)throw Error('Session expired');return result;
+  }finally{this.#inFlight=false;}
+ }
+ close(){if(this.#closed)return;this.#closed=true;const current=this.#current,candidate=this.#candidate;this.#current=null;this.#candidate=null;candidate?.close();current?.close();}
+}

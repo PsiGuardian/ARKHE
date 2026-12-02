@@ -316,5 +316,6 @@
   "command-incarnation": "Incarnate",
   "command-chronicles": "Chronicles",
   "command-archives": "Archives",
-  "commandTarget": "Target"
+  "commandTarget": "Target",
+  "tempusBusy": "A command is already in progress. No new request sent."
 }

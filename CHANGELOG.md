@@ -1,3 +1,6 @@
+## 0.0.41 — TEMPUS (candidat partiel)
+Horloge de simulation indépendante du rendu, admission exclusive des commandes, remplacement transactionnel de session, pause pendant calcul et suspension en arrière-plan. Aucun changement de profil natif. 119 tests ARKHÉ, dont 20 nouveaux ; campagne intégrée locale sans échec, recette navigateur complète encore ouverte. Voir `docs/TEMPUS.md`.
+
 ## 0.0.40 — IMPERIUM (candidat partiel)
 Centre de commande repliable à six espaces, horloge persistante, contexte natif, navigation clavier et restrictions de vue subjective. Déplacement des contrôles DOM existants, sans modification de simulation ni de sauvegarde. 95 tests historiques avant modification, 99 tests Node après ; 4 formats Chromium DOM validés. Recette WebGL/Worker/IndexedDB bloquée par la politique de navigation locale. Voir `docs/IMPERIUM.md` et `tests/imperium-browser.py`.
 

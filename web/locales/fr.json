@@ -316,5 +316,6 @@
   "command-incarnation": "Incarner",
   "command-chronicles": "Chroniques",
   "command-archives": "Archives",
-  "commandTarget": "Cible"
+  "commandTarget": "Cible",
+  "tempusBusy": "Une commande est déjà en cours. Aucun nouvel ordre envoyé."
 }
