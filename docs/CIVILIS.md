@@ -346,3 +346,6 @@ Le détail de ces horizons sera contractualisé progressivement. Les capacités 
 ## 10. Première démonstration jouable
 
 Le scénario de référence complet est défini dans le [registre de recette](CIVILIS-REGISTRE.md). Priorité immédiate : IDENTITAS, puis FLUIDITAS, en préparant les contrats ARTIFEX avec les propriétaires natifs. Le référentiel reste vivant : actualiser le registre et les rapports à chaque livraison sur main.
+
+## Complément transversal — INFINITAS
+Le [cahier des charges INFINITAS](INFINITAS.md) et son [registre de 110 exigences](INFINITAS-REGISTRE.md) détaillent la création ouverte, les analogies, les mouvements, les préférences, le son et les jeux émergents, ainsi que leurs dépendances natives. Ils complètent les jalons CIVILIS sans les remplacer.

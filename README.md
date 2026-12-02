@@ -76,6 +76,10 @@ Tant que l'Arche demeurera.
 
 ## État du développement
 
+### INFINITAS — cahier des charges transversal R1
+
+Le programme d'émergence ouverte complète CIVILIS : perception, analogies, compositions corporelles et matérielles, préférences, culture, jeux, son et histoire. [Cahier des charges complet](docs/INFINITAS.md) · [Registre des 110 exigences et états natifs/COUPLING/ARKHÉ](docs/INFINITAS-REGISTRE.md). Les statuts distinguent le code existant des candidats et de la recette en jeu ; aucune version native ni capacité nouvelle n'est imposée par ce document.
+
 ### CIVILIS — feuille de route active
 
 Le développement vise une première alpha stratégique jouable (0.1.0) puis les grandes époques jusqu'à 1.0.0. Le Veilleur doit pouvoir démontrer des manipulations physiques en incarnation, tandis que les civilisations apprennent et évoluent de manière autonome.

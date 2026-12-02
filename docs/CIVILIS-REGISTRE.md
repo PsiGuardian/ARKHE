@@ -144,3 +144,5 @@ Pour tout lot, compléter : date, version réelle et cible, état, commits ARKH�
 
 ## INTEGRATIO — candidat MORPHOS
 Publication client partielle : mode explicite `?morphos=1`, flux REPRESENTATION v1, rendu humain procédural exclusivement 3D, NATURA v2 sur les modèles historiques. [Rapport](INTEGRATIO.md). Ne pas cocher CIV-002, CIV-003 ou CIV-009 sans recette interactive complète. Versions officielles inchangées ; dépendances et manifeste synchronisés dans COUPLING séparément.
+## INFINITAS — référentiel transversal R1
+Publication documentaire du [cahier des charges](INFINITAS.md) et du [registre des 110 exigences](INFINITAS-REGISTRE.md) : photographie des têtes natives, capacité existante/candidate, action COUPLING et travail client, critère d'acceptation. Aucune version runtime, pin, validation CIVILIS ou test nouveau revendiqué. Conserver les reliquats existants.
