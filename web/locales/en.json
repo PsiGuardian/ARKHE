@@ -375,5 +375,7 @@
   "perf-foregroundJob": "Foreground job",
   "perf-backgroundJob": "Background job",
   "perf-nativeRoundTrip": "Native port round trip",
-  "perf-projection": "Projection and interface"
+  "perf-projection": "Projection and interface",
+  "commandStale": "Command cancelled: context or target changed.",
+  "commandUncertain": "Native outcome unconfirmed. Simulation suspended; displayed state may be stale. Restore a verified save or create a new world (unsaved changes may be lost)."
 }

@@ -25,12 +25,21 @@ export class FrameMetrics{
 export const frontGeometryKey=f=>JSON.stringify([f.origin.x,f.origin.z,f.radius,f.direction,f.aperture]);
 
 // Keep controls alive across native receipts. Focused native selects defer option changes.
-const deferredOptions=new WeakMap();
+const deferredOptions=new WeakMap(),initializedSelects=new WeakSet();
 function applyOptions(select,options){
- const old=select.value,children=[...select.children];
- if(children.length===options.length&&children.every((n,i)=>n.tagName==='OPTION'&&options[i].tagName==='OPTION'&&n.value===options[i].value)){
-  children.forEach((n,i)=>{if(n.textContent!==options[i].textContent)n.textContent=options[i].textContent;});
- }else if(children.length!==options.length||children.some((n,i)=>!n.isEqualNode(options[i]))){select.replaceChildren(...options);if([...select.options].some(o=>o.value===old))select.value=old;}
+ const old=select.value,hadOptions=select.options.length>0||initializedSelects.has(select),hadSelection=select.selectedIndex>=0,children=[...select.children];
+ const direct=children.every(n=>n.tagName==='OPTION')&&options.every(n=>n.tagName==='OPTION');
+ const byValue=new Map(children.map(n=>[n.value,n]));
+ if(direct&&byValue.size===children.length&&new Set(options.map(n=>n.value)).size===options.length){
+  const desired=options.map(n=>{const prev=byValue.get(n.value);if(!prev)return n;patchDisplay(prev,n);return prev;});
+  const live=new Set(desired);for(const n of children)if(!live.has(n))n.remove();
+  desired.forEach((n,i)=>{if(select.children[i]!==n)select.insertBefore(n,select.children[i]??null);});
+ }else if(children.length!==options.length||children.some((n,i)=>!n.isEqualNode(options[i])))select.replaceChildren(...options);
+ // A vanished choice is never replaced by a different actor, item or front.
+ if(hadSelection&&[...select.options].some(o=>o.value===old&&!o.disabled&&!(o.parentElement?.tagName==='OPTGROUP'&&o.parentElement.disabled)))select.value=old;
+ else if(hadOptions){const empty=[...select.options].findIndex(o=>o.value===''&&!o.disabled);select.selectedIndex=empty;}
+ if(hadOptions||select.options.length)initializedSelects.add(select);
+
 }
 function patchDisplay(old,next){
  if(old.isEqualNode(next))return;
@@ -53,3 +62,26 @@ export function syncSelectValue(select,value){if(select.value!==value&&select.ow
 export function turnHeading(previous,target,dt){if(!Number.isFinite(previous))return target;const delta=Math.atan2(Math.sin(target-previous),Math.cos(target-previous)),step=8*Math.max(0,Math.min(.1,dt));return previous+Math.max(-step,Math.min(step,delta));}
 // Accelerated batches are visually approached, never teleported. Normal speed unchanged.
 export function catchupSpeed(base,distance,accelerated){return accelerated?Math.max(base,distance/.7):base;}
+
+// Client-only diagnostics. Milliseconds on a monotonic clock; never a simulation input.
+const NAMES=Object.freeze(['frame','draw','foregroundWait','backgroundWait','foregroundJob','backgroundJob','nativeRoundTrip','projection']);
+const valid=n=>Number.isFinite(n)&&n>=0;
+class WindowSamples{
+ #values;#index=0;#count=0;
+ constructor(capacity){this.#values=new Float64Array(capacity);}
+ add(n){this.#values[this.#index]=n;this.#index=(this.#index+1)%this.#values.length;this.#count=Math.min(this.#count+1,this.#values.length);}
+ report(){if(!this.#count)return null;const a=Array.from(this.#values.subarray(0,this.#count)).sort((a,b)=>a-b),q=p=>a[Math.ceil(p*a.length)-1];return {count:a.length,p50:q(.5),p95:q(.95),p99:q(.99),max:a.at(-1),over50ms:a.filter(n=>n>50).length};}
+}
+export class FluiditasMetrics{
+ #samples;#clock;#lastFrame=null;
+ constructor({capacity=512,now=()=>performance.now()}={}){
+  if(!Number.isSafeInteger(capacity)||capacity<1||capacity>8192||typeof now!=='function')throw Error('Invalid diagnostics configuration');
+  this.#clock=now;this.#samples=new Map(NAMES.map(n=>[n,new WindowSamples(capacity)]));
+ }
+ mark(){return this.#clock();}
+ record(name,ms){if(!this.#samples.has(name)||!valid(ms))return false;this.#samples.get(name).add(ms);return true;}
+ elapsed(name,start){return valid(start)&&this.record(name,this.mark()-start);}
+ frame(now){if(!valid(now)||this.#lastFrame!==null&&now<=this.#lastFrame)return false;const last=this.#lastFrame;this.#lastFrame=now;return last!==null&&this.record('frame',now-last);}
+ suspend(){this.#lastFrame=null;}
+ report(){return Object.fromEntries([...this.#samples].map(([name,samples])=>[name,samples.report()]));}
+}

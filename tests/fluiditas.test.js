@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {FluiditasMetrics} from '../web/js/fluiditas.js';
+import {FluiditasMetrics} from '../web/js/performance.js';
 test('bounded windows report nearest-rank percentiles and long frames',()=>{const m=new FluiditasMetrics({capacity:4});for(const n of [999,10,20,30,60])m.record('frame',n);assert.deepEqual(m.report().frame,{count:4,p50:20,p95:60,p99:60,max:60,over50ms:1});assert.equal(m.report().draw,null);});
 test('frame intervals use monotone RAF timestamps and skip hidden time',()=>{const m=new FluiditasMetrics();assert.equal(m.frame(10),false);assert.equal(m.frame(26),true);assert.equal(m.frame(25),false);assert.equal(m.frame(NaN),false);m.suspend();assert.equal(m.frame(10000),false);m.frame(10020);assert.equal(m.report().frame.count,2);assert.equal(m.report().frame.max,20);});
 test('separate monotone timings and reject invalid samples',()=>{let time=100;const m=new FluiditasMetrics({now:()=>time});const start=m.mark();time=112;assert.equal(m.elapsed('foregroundWait',start),true);time=134;assert.equal(m.elapsed('nativeRoundTrip',112),true);assert.equal(m.elapsed('projection',200),false);assert.equal(m.record('draw',Infinity),false);assert.equal(m.record('unknown',1),false);assert.equal(m.report().foregroundWait.p95,12);assert.equal(m.report().nativeRoundTrip.p95,22);assert.equal(m.report().projection,null);});

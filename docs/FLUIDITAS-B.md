@@ -1,0 +1,20 @@
+# FLUIDITAS B — CONTINUITAS (candidat)
+3 décembre 2026 · développement vers 0.0.49, version distribuée inchangée.
+
+## Référence
+Archive des cinq clones fournie par le responsable, ARKHÉ main 6b049c3e77ac143ab902ba06eb78708848765785. COUPLING fourni 87efec7 : son manifeste ne correspond pas à deux fichiers de sa tête (fabricatio-driver.mjs, package.json). Composition de référence reconstituée sans modifier le verrou : COUPLING a9e37ffb549c7adabeab0460c3b5f84980b44e8d, ARKHÉ 89184f9, ZETA b2aa679, HYDROS 0ced163, MORPHOS 8eca4f9 ; 560 empreintes conformes. Les clones et historiques originaux restent intacts ; quatre différences de mode exécutable dans le ZIP COUPLING, corrigées par git archive pour le workspace isolé.
+
+## Développement
+- FLU-01 : référence exacte vérifiée ; la composition candidate utilise cette base native, avec le seul overlay client ARKHÉ. Pas de promotion des pins, pas de réécriture du verrou de référence.
+- FLU-02 : réconciliation des options par valeur, préservation du focus et des nœuds, dernière liste différée appliquée au blur ; une cible disparue/désactivée ne sélectionne pas une autre cible implicitement, même si la liste devient vide. Actions sociales et annulations contrôlent leur cible.
+- FLU-03 : FluiditasMetrics déplacé dans performance.js, déjà autorisé explicitement par le serveur ; aucune ouverture de route supplémentaire. Les mesures de A sont conservées.
+- FLU-07 : contexte monde/cible/liaison capturé au clic et revérifié après le tick admis, invalidation des intentions encore en attente au blur ou à la suspension. Les ports restent seuls responsables de l'admission. Une opération déjà envoyée n'est pas annulée rétroactivement. Arrêt des commandes, du temps et des autosauvegardes en cas de résultat natif non confirmé ; dernière projection signalée comme potentiellement obsolète. Reprise seulement via création explicite ou restauration native vérifiée dans une nouvelle session. Un échec de restauration ne débloque pas l'ancienne session.
+- Le port DOMINIUM épinglé renvoie des erreurs non typées. Le client reconnaît seulement les refus pré-admission audités (marche indisponible/refusée, manipulation indisponible/enfant dépendant, front absent) dans leur contexte ; les autres exceptions sont traitées prudemment comme incertaines, ce qui peut nécessiter une reprise même pour un refus ordinaire. Une taxonomie native des reçus reste demandée à COUPLING. Aucun retry aveugle, aucune mutation parallèle ni sauvegarde incertaine.
+
+## Recette réalisée
+Node 22.16.0, Linux : ARKHÉ de référence 170/170 ; candidat 181/181 (y compris les quatre tests FLUIDITAS et cinq tests CONTINUITAS ; autres tests de main conservés). DOM Chromium : stabilitas-browser.py et continuitas-browser.py, quatre dimensions chacune (1080×620, 390×844, 844×390, 320×568). Les tests DOM ne sont pas un test de GPU ou de partie complète. Vérification du verrou candidat isolé : 561 fichiers runtime avant différenciation du nom du workspace. Le serveur réel a répondu HTTP 200 pour index.html et performance.js ; aucune politique de routage assouplie.
+
+Campagne de référence : ZETA 188 et 300 exécutions (suites recouvrantes), HYDROS 304/304, MORPHOS 235/245 (2 échecs de recette navigateur, 8 ignorés), COUPLING 217/217, sous-paquets 67/67. Le navigateur a bloqué la navigation localhost par ERR_BLOCKED_BY_ADMINISTRATOR ; échecs WebGL/initialisation EGL également observés. Pas de mesure FPS réelle, de recette Worker/WebGL/IndexedDB en jeu, de tactile physique, ni d'endurance 30 minutes. Pas de validation G0, pas de passage 0.0.49.
+
+## Suite
+Recette interactive locale avec composition candidate, puis FLU-04/05/06 : comparer les modes 3D, locomotion et coût des images, sans modifier la population ou les lois natives. FLU-10 reste ouvert : publication du pin et synchronisation des versions seulement après qualification. Retour arrière : relancer la composition de référence a9e37ff et ses pins dans un autre dossier ; aucune migration de sauvegarde introduite.

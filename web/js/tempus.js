@@ -27,8 +27,24 @@ export class CommandGate{
   finally{this.#busy=false;if(!this.#closed)changed();}
  }
 }
+// Snapshot only the client context, not native state or command admission.
+export function commandContext(view,selected,{target=false,link=false}={}){
+ return Object.freeze({worldId:view?.worldId??null,...(target?{targetKey:selected?.key??null}:{}),...(link?{linkAgentId:view?.psyche?.link?.agentId??null}:{})});
+}
+export function currentCommandContext(context,view,selected){
+ if(context.worldId!==(view?.worldId??null))return false;
+ if(Object.hasOwn(context,'targetKey')&&(context.targetKey===null||context.targetKey!==selected?.key||!view?.actors.some(a=>a.key===context.targetKey)))return false;
+ return !Object.hasOwn(context,'linkAgentId')||context.linkAgentId===(view?.psyche?.link?.agentId??null);
+}
+// Only these pre-admission refusals are attested by the pinned DOMINIUM port.
+// Untyped errors are NOT proof of a rollback (including worker failure/timeout).
+function knownPreflightRefusal(method,args,error){
+ if(method!=='command')return false;const kind=args[0]?.kind,message=error?.message;
+ return kind==='walk'&&(message==='Movement unavailable'||typeof message==='string'&&message.startsWith('Movement refused: '))||kind==='item'&&['Manipulation unavailable','Manipulation refused: dependent child'].includes(message)||kind==='frontCancel'&&message==='Unknown active front';
+}
 export class SessionSlot{
- #current=null;#candidate=null;#closed=false;#inFlight=false;#diagnostics=null;
+ #current=null;#candidate=null;#closed=false;#inFlight=false;#diagnostics=null;#uncertain=false;
+ get uncertain(){return this.#uncertain;}
  setDiagnostics(metrics){this.#diagnostics=metrics;}
  get ready(){return !this.#closed&&!!this.#current;}
  get closed(){return this.#closed;}
@@ -42,12 +58,12 @@ export class SessionSlot{
    // it may already have changed the renderer, so do not pretend rollback succeeded.
    try{apply(result);}catch(e){this.close();throw e;}
    if(this.#closed||this.#candidate!==next)throw Error('Session expired');
-   this.#current=next;this.#candidate=null;old?.close();return result;
+   this.#current=next;this.#candidate=null;this.#uncertain=false;old?.close();return result;
   }catch(e){if(this.#candidate===next){this.#candidate=null;next.close();}throw e;}
  }
  async invoke(method,...args){
-  const current=this.#current;if(!this.ready||this.#candidate||this.#inFlight)throw Error('Session unavailable');
-  this.#inFlight=true;try{const start=this.#diagnostics?.mark();let result;try{result=await current.host[method](...args);}finally{this.#diagnostics?.elapsed('nativeRoundTrip',start);}
+  const current=this.#current;if(!this.ready||this.#candidate||this.#inFlight||this.#uncertain)throw Error('Session unavailable');
+  this.#inFlight=true;try{const start=this.#diagnostics?.mark();let result;try{result=await current.host[method](...args);}catch(e){if(!this.#closed&&!knownPreflightRefusal(method,args,e))this.#uncertain=true;throw e;}finally{this.#diagnostics?.elapsed('nativeRoundTrip',start);}
    if(this.#closed||current!==this.#current)throw Error('Session expired');return result;
   }finally{this.#inFlight=false;}
  }
