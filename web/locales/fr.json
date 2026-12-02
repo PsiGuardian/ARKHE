@@ -329,5 +329,17 @@
   "resonanceLog-frontCancel": "Arrêt du front",
   "resonanceNoMatch": "Aucune onde dans ce filtre.",
   "resonanceAllFamilies": "Toutes les familles",
-  "resonanceFamily": "Famille d’ondes"
+  "resonanceFamily": "Famille d’ondes",
+  "oculusAtlas": "Atlas du monde",
+  "oculusGroup": "Population",
+  "oculusSite": "Ressource",
+  "oculusAll": "Tous les êtres vivants",
+  "oculusHuman": "Humains",
+  "oculusFrameGroup": "Cadrer le groupe",
+  "oculusFrameSite": "Cadrer la ressource",
+  "oculusFronts": "Afficher les fronts natifs en 3D",
+  "oculusLegend": "Or : groupe sélectionné · gris : autres individus · cyan : eau · vert : nourriture · brun : carcasse. Positions observées, nord en haut.",
+  "oculus-water": "Eau",
+  "oculus-food": "Nourriture",
+  "oculus-carcass": "Carcasse"
 }

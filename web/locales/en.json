@@ -329,5 +329,17 @@
   "resonanceLog-frontCancel": "Front stopped",
   "resonanceNoMatch": "No waves match this filter.",
   "resonanceAllFamilies": "All families",
-  "resonanceFamily": "Wave family"
+  "resonanceFamily": "Wave family",
+  "oculusAtlas": "World atlas",
+  "oculusGroup": "Population",
+  "oculusSite": "Resource",
+  "oculusAll": "All living beings",
+  "oculusHuman": "Humans",
+  "oculusFrameGroup": "Frame group",
+  "oculusFrameSite": "Frame resource",
+  "oculusFronts": "Show native 3D wave fronts",
+  "oculusLegend": "Gold: selected group · grey: other individuals · cyan: water · green: food · brown: carcass. Observed positions, north up.",
+  "oculus-water": "Water",
+  "oculus-food": "Food",
+  "oculus-carcass": "Carcass"
 }

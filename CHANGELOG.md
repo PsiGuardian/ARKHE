@@ -1,3 +1,6 @@
+## 0.0.43 — OCULUS (candidat partiel)
+Atlas des populations et ressources observées, cadrage ponctuel, lissage des caméras externes, affichage réglable des fronts 3D natifs. 133 tests ARKHÉ, dont 6 nouveaux, et quatre formats Chromium DOM validés. Voir `docs/OCULUS.md`.
+
 ## 0.0.42 — RESONANCE (candidat partiel)
 Console de recherche et filtrage du catalogue, carte X/Z des devis et fronts actifs, journal borné des reçus confirmés. 120 références, 19 primitives natives disponibles sous conditions. Pas de nouvelle onde, de calcul des effets ou de modification du profil. 127 tests ARKHÉ, dont 8 nouveaux ; DOM Chromium sur quatre formats. Voir `docs/RESONANCE.md`.
 
