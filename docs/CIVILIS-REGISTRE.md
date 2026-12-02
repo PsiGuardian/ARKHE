@@ -135,3 +135,5 @@ Pour tout lot, compléter : date, version réelle et cible, état, commits ARKH�
 - 2026-12-02 — IDENTITAS 0.0.48 : audit des pins et têtes natives, identité/repères client, 4 nouveaux tests ciblés réussis. Profils anatomiques différenciés : MORPHOS#2. Recette intégrale et CIV-002 ouvertes ; aucune nouvelle campagne intégrée complète. Voir [rapport](IDENTITAS.md).
 
 - 2026-12-02 — Synchronisation de la composition de référence : ZETA 1.19.0 PERCEPTIO et COUPLING 0.3.0 CONTRACTUS ; ARKHÉ reste 0.0.48. Seules les métadonnées générées du client changent ; aucun port matériel ou perceptif n'est activé, aucun critère CIVILIS supplémentaire n'est déclaré validé. La preuve de compatibilité du nouveau workspace relève de COUPLING.
+
+- 2026-12-02 — Synchronisation de la composition de référence : ZETA 1.20.0 ASSOCIATIO et COUPLING 0.4.0 TEMPORIS ; ARKHÉ reste 0.0.48. Métadonnées générées du client seulement ; les nouveaux parcours opt-in ne sont pas activés par le jeu, aucun critère de recette CIVILIS supplémentaire n'est déclaré validé. Vérification du workspace par COUPLING.
