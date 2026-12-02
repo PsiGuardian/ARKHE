@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "frameSize": 160,
+  "directions": 8,
+  "elevations": [
+    0.28,
+    0.7,
+    1.12
+  ],
+  "worldSize": 6.4,
+  "centerAbovePivot": 1.5,
+  "actions": {
+    "graze": {
+      "frames": 6,
+      "phasePeriod": 31.415926535897935,
+      "paths": [
+        "sprites/mammoth-graze-0.webp",
+        "sprites/mammoth-graze-1.webp",
+        "sprites/mammoth-graze-2.webp"
+      ]
+    },
+    "walk": {
+      "frames": 8,
+      "phasePeriod": 14.660765716752367,
+      "paths": [
+        "sprites/mammoth-walk-0.webp",
+        "sprites/mammoth-walk-1.webp",
+        "sprites/mammoth-walk-2.webp"
+      ]
+    },
+    "alert": {
+      "frames": 8,
+      "phasePeriod": 8.79645943005142,
+      "paths": [
+        "sprites/mammoth-alert-0.webp",
+        "sprites/mammoth-alert-1.webp",
+        "sprites/mammoth-alert-2.webp"
+      ]
+    }
+  }
+}

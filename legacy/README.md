@@ -1,0 +1,2 @@
+# Simulation historique (0.0.8)
+Code conservé pour tests de non-régression et référence des animations/actions. Aucun point d'entrée HTTP, aucun lancement par OCULUS. Ne pas importer dans le jeu actif. Les anciennes commandes Poule, Retournement et Démarche ne sont pas encore des actions ZETA ; elles attendent les contrats W12–W14. La faune et les constructions historiques ne sont pas des états de ZETA.

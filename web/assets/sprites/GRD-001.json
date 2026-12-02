@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "frameSize": 128,
+  "directions": 8,
+  "elevations": [
+    0.28,
+    0.7,
+    1.12
+  ],
+  "worldSize": 3.2,
+  "centerAbovePivot": 1.1,
+  "actions": {
+    "idle": {
+      "frames": 1,
+      "phasePeriod": 43.982297150257104,
+      "paths": [
+        "sprites/grd-001-idle-0.webp",
+        "sprites/grd-001-idle-1.webp",
+        "sprites/grd-001-idle-2.webp"
+      ]
+    }
+  }
+}

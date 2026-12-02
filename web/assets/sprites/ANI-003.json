@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "frameSize": 96,
+  "directions": 8,
+  "elevations": [
+    0.28,
+    0.7,
+    1.12
+  ],
+  "worldSize": 1.4,
+  "centerAbovePivot": 0,
+  "actions": {
+    "swim": {
+      "frames": 8,
+      "phasePeriod": 5.497787143782138,
+      "paths": [
+        "sprites/ani-003-swim-0.webp",
+        "sprites/ani-003-swim-1.webp",
+        "sprites/ani-003-swim-2.webp"
+      ]
+    }
+  }
+}

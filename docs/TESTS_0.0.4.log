@@ -1,0 +1,218 @@
+
+> arkhe-origine@0.0.4 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: ecology moves autonomously, stays deterministic and has 17 animals
+ok 1 - ecology moves autonomously, stays deterministic and has 17 animals
+  ---
+  duration_ms: 121.43592
+  type: 'test'
+  ...
+# Subtest: fish remain in river and fishing bank is on dry ground
+ok 2 - fish remain in river and fishing bank is on dry ground
+  ---
+  duration_ms: 24.309036
+  type: 'test'
+  ...
+# Subtest: hungry human harvests finite food only at a site, reducing hunger
+ok 3 - hungry human harvests finite food only at a site, reducing hunger
+  ---
+  duration_ms: 0.413063
+  type: 'test'
+  ...
+# Subtest: fisher walks to shore and consumes fish rather than berries
+ok 4 - fisher walks to shore and consumes fish rather than berries
+  ---
+  duration_ms: 0.541226
+  type: 'test'
+  ...
+# Subtest: rest requires reaching camp and recovers fatigue
+ok 5 - rest requires reaching camp and recovers fatigue
+  ---
+  duration_ms: 3.378655
+  type: 'test'
+  ...
+# Subtest: depleted resource regenerates and never becomes negative
+ok 6 - depleted resource regenerates and never becomes negative
+  ---
+  duration_ms: 25.065726
+  type: 'test'
+  ...
+# Subtest: direct control and assault interrupt daily activity
+ok 7 - direct control and assault interrupt daily activity
+  ---
+  duration_ms: 0.627907
+  type: 'test'
+  ...
+# Subtest: rest travel remains upright, fishing and food gathering have an idle activity pose
+ok 8 - rest travel remains upright, fishing and food gathering have an idle activity pose
+  ---
+  duration_ms: 1.222864
+  type: 'test'
+  ...
+# Subtest: GLB original: header, JSON, buffers, materials, scene, no external references
+ok 9 - GLB original: header, JSON, buffers, materials, scene, no external references
+  ---
+  duration_ms: 3.155017
+  type: 'test'
+  ...
+# Subtest: valley deterministic, central ground level, river below shore
+ok 10 - valley deterministic, central ground level, river below shore
+  ---
+  duration_ms: 0.414325
+  type: 'test'
+  ...
+# Subtest: path around Ark has no penetration
+ok 11 - path around Ark has no penetration
+  ---
+  duration_ms: 8.932008
+  type: 'test'
+  ...
+# Subtest: assault agents stop outside physical Ark and can strike
+ok 12 - assault agents stop outside physical Ark and can strike
+  ---
+  duration_ms: 27.63461
+  type: 'test'
+  ...
+# Subtest: frontend local imports only; dynamic keys, accessible labels present
+ok 13 - frontend local imports only; dynamic keys, accessible labels present
+  ---
+  duration_ms: 0.902541
+  type: 'test'
+  ...
+# Subtest: original humanoid GLB has valid skeleton, bind transforms and no external dependencies
+ok 14 - original humanoid GLB has valid skeleton, bind transforms and no external dependencies
+  ---
+  duration_ms: 2.605198
+  type: 'test'
+  ...
+# Subtest: skin arrays match position counts, weights normalized, indices in range
+ok 15 - skin arrays match position counts, weights normalized, indices in range
+  ---
+  duration_ms: 26.826892
+  type: 'test'
+  ...
+# Subtest: all behavior poses are finite, deterministic and distinct
+ok 16 - all behavior poses are finite, deterministic and distinct
+  ---
+  duration_ms: 1.805352
+  type: 'test'
+  ...
+# Subtest: all new reaction labels exist in both locales
+ok 17 - all new reaction labels exist in both locales
+  ---
+  duration_ms: 0.435727
+  type: 'test'
+  ...
+# Subtest: continuous body uses blended weights and bounded vertex colors
+ok 18 - continuous body uses blended weights and bounded vertex colors
+  ---
+  duration_ms: 5.705824
+  type: 'test'
+  ...
+# Subtest: nearby hunter, not only chief, can provoke laughter without controlling witness
+ok 19 - nearby hunter, not only chief, can provoke laughter without controlling witness
+  ---
+  duration_ms: 3.760892
+  type: 'test'
+  ...
+# Subtest: release ends reactions and new control episode can be noticed
+ok 20 - release ends reactions and new control episode can be noticed
+  ---
+  duration_ms: 1.330406
+  type: 'test'
+  ...
+# Subtest: same incident is not replayed by observer after reaction expires
+ok 21 - same incident is not replayed by observer after reaction expires
+  ---
+  duration_ms: 7.017512
+  type: 'test'
+  ...
+# Subtest: direct control takes priority over autonomous reaction
+ok 22 - direct control takes priority over autonomous reaction
+  ---
+  duration_ms: 0.354965
+  type: 'test'
+  ...
+# Subtest: personality changes autonomous reaction
+ok 23 - personality changes autonomous reaction
+  ---
+  duration_ms: 0.436127
+  type: 'test'
+  ...
+# Subtest: death of observed target clears reaction
+ok 24 - death of observed target clears reaction
+  ---
+  duration_ms: 0.375426
+  type: 'test'
+  ...
+# Subtest: social memory remains bounded across repeated distinct episodes
+ok 25 - social memory remains bounded across repeated distinct episodes
+  ---
+  duration_ms: 4.150218
+  type: 'test'
+  ...
+# Subtest: seeded deterministic simulation
+ok 26 - seeded deterministic simulation
+  ---
+  duration_ms: 72.322953
+  type: 'test'
+  ...
+# Subtest: world moves without player
+ok 27 - world moves without player
+  ---
+  duration_ms: 1.451849
+  type: 'test'
+  ...
+# Subtest: target power, energy and expiry
+ok 28 - target power, energy and expiry
+  ---
+  duration_ms: 3.532738
+  type: 'test'
+  ...
+# Subtest: invalid target and power, insufficient energy
+ok 29 - invalid target and power, insufficient energy
+  ---
+  duration_ms: 0.142956
+  type: 'test'
+  ...
+# Subtest: release and distinct gait
+ok 30 - release and distinct gait
+  ---
+  duration_ms: 0.430479
+  type: 'test'
+  ...
+# Subtest: turncoat damages another agent
+ok 31 - turncoat damages another agent
+  ---
+  duration_ms: 0.155515
+  type: 'test'
+  ...
+# Subtest: assault damages ark, defeat state
+ok 32 - assault damages ark, defeat state
+  ---
+  duration_ms: 0.261685
+  type: 'test'
+  ...
+# Subtest: locales have identical keys
+ok 33 - locales have identical keys
+  ---
+  duration_ms: 0.39096
+  type: 'test'
+  ...
+# Subtest: chief behavior can trigger autonomous imitation
+ok 34 - chief behavior can trigger autonomous imitation
+  ---
+  duration_ms: 0.380053
+  type: 'test'
+  ...
+1..34
+# tests 34
+# suites 0
+# pass 34
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 315.574343

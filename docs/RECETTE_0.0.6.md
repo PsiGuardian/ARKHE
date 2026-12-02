@@ -1,0 +1,23 @@
+# Recette ARKHÉ 0.0.6 — HUM/ANI, tranche hybride
+
+## Périmètre et état
+- Base 0.0.5 : manifeste SHA-256 validé et 42 tests Node réexécutés avant intervention. Référentiel R3 intégré avec ses 16 fichiers. Aucun code ZETA/HYDROS intégré. Les fichiers de simulation (world, ecology et ai) sont inchangés.
+- HUM-001 0.4.0 : 16 444 triangles au lieu de 28 928 (-43,15 %), rig RIG-001 conservé (16 articulations), cartes alpha de cheveux/barbe, textures couleur/relief originales procédurales incorporées. Projection UV simple, pas d'atlas anatomique peint, ni photogrammétrie. Modèle proche toujours provisoire. Le budget 4–8k du corps seul n'est pas revendiqué ; le total mesuré inclut les accessoires.
+- ANI-001 0.3.0 : GLB original, 8 128 triangles hors cartes, 2 444 triangles de cartes (611 cartes à deux segments), 10 572 total. Corps continu, défenses effilées, trompe, jambes, tête, queue articulées par nœuds rigides. Ce n'est pas encore un véritable skin quadrupède ni une trompe à plusieurs os. Les comportements du troupeau sont conservés. Les cartes sont réparties à la surface et masquées/réduites selon hauteur projetée et profil ; un GLB de base reste toujours visible. L'ancien mammouth procédural sert de secours en cas d'échec du chargement.
+- 18 atlas WebP alpha, 8 azimuts × 3 élévations (0.28/0.70/1.12 rad), 128 px par cellule. Idle (4), marche (8), poule/imitation (12), rire (6), observation (6), inquiétude (1 pose) : 888 cellules. Même GLB et fonction poseFor que le jeu, éclairage pré-calculé approximatif, pas d'interpolation de direction ni de fondu. Les actions non couvertes (démarche main-pied, travail, transport, combat en frappe, repos, etc.) gardent le vrai modèle 3D. Le sprite distant simplifie les variations de couleur individuelles ; la taille est préservée. La marche de combat en déplacement utilise le cycle de marche existant. Les personnes sélectionnées restent en 3D. Sprite plan camera-facing, pivot au sol approximatif en perspective; ombre du sprite non rendue pour ce prototype. Cache borné par les 18 chemins locaux, sans mipmaps (évite bavure d'atlas), chargement à la demande ; un atlas en attente/erreur conserve le modèle.
+- LOD humain : deux représentations effectives seulement (GLB/sprite), pas encore LOD1 intermédiaire. Seuils hauteur projetée en pixels CSS 80/65/45 (faible/moyen/élevé), hystérésis +/-15 %. Choix provisoires, à calibrer. Fourrure mammouth : 0/50/100 % selon hauteur projetée approximative et profil; pas d'imposteur mammouth. Pas de modification de l'IA ou des dimensions logiques.
+
+## Vérifications réellement effectuées
+- 48/48 tests Node (42 conservés, 6 nouveaux) : structure GLB, UV et matériaux, atlas/dimensions, phase/direction, règles LOD, suivi visuel du mouvement. Toutes les cellules alpha contrôlées par Pillow (voir ATLAS_0.0.6.log).
+- Syntaxe de tous les JS et API PHP vérifiée. Le code de simulation est inchangé.
+- Aperçu CPU des sprites inspecté : silhouettes lisibles mais encore stylisées, loin du niveau cinématographique cible.
+- Rendu WebGL non vérifié : Three.js non disponible, DNS npm inaccessible ; tests/browser.py échoue avec ERR_BLOCKED_BY_ADMINISTRATOR. Pas de mesure FPS, pas de test GPU mobile, pas de validation des contacts et des matériaux dans Three.js.
+
+## Recette sur appareil réel à effectuer
+1. Installer les dépendances, lancer npm test, puis jeu via PHP. Vérifier chargement des deux modèles, console sans exception, versions FR/EN.
+2. Observer un humain de près et orbiter ; tester tous les pouvoirs (y compris démarche inversée), les interactions et le zoom. Les humains sélectionnés restent en 3D ; zoom arrière sur des agents non sélectionnés déclenche les sprites si action couverte. Observer le passage des seuils, continuité de pose et pivot, angles rasants et hauts, et sélection tactile sur sprite.
+3. Approcher les mammouths : observer défenses, trompe, pattes, fourrure, course et pâture. Changer les profils faible/moyen/élevé ; les cartes se réduisent sans perte du corps ni changement d'IA.
+4. Comparer à 0.0.5 sur le même appareil à résolution/profil/population identiques, mesurer FPS et temps de frame. Contrôler portrait/paysage. Aucune validation artistique sans capture moteur.
+
+## Suite
+Priorité absolue : véritables maillages artistiques, textures anatomiques, UV propres et clips ; la présente chaîne accepte un GLB maître de remplacement compatible avec le rig, puis régénération des atlas. Obtenir une source originale ou sous licence compatible, documenter sa provenance. Ne pas dériver les ressources diffusées à partir de la capture artistique tierce. Intégrer ZETA Game Bridge après recette graphique, selon R3, sans double autorité sur les agents.

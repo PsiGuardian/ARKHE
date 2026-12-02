@@ -1,0 +1,105 @@
+v22.16.0
+PHP 8.4.24 (cli) (built: Jul 31 2026 05:11:11) (NTS)
+
+> arkhe-origine@0.0.2 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: GLB original: header, JSON, buffers, materials, scene, no external references
+ok 1 - GLB original: header, JSON, buffers, materials, scene, no external references
+  ---
+  duration_ms: 2.083502
+  type: 'test'
+  ...
+# Subtest: valley deterministic, central ground level, river below shore
+ok 2 - valley deterministic, central ground level, river below shore
+  ---
+  duration_ms: 0.405021
+  type: 'test'
+  ...
+# Subtest: path around Ark has no penetration
+ok 3 - path around Ark has no penetration
+  ---
+  duration_ms: 5.82984
+  type: 'test'
+  ...
+# Subtest: assault agents stop outside physical Ark and can strike
+ok 4 - assault agents stop outside physical Ark and can strike
+  ---
+  duration_ms: 6.045244
+  type: 'test'
+  ...
+# Subtest: frontend local imports only; dynamic keys, accessible labels present
+ok 5 - frontend local imports only; dynamic keys, accessible labels present
+  ---
+  duration_ms: 0.652263
+  type: 'test'
+  ...
+# Subtest: seeded deterministic simulation
+ok 6 - seeded deterministic simulation
+  ---
+  duration_ms: 23.292979
+  type: 'test'
+  ...
+# Subtest: world moves without player
+ok 7 - world moves without player
+  ---
+  duration_ms: 0.933838
+  type: 'test'
+  ...
+# Subtest: target power, energy and expiry
+ok 8 - target power, energy and expiry
+  ---
+  duration_ms: 2.382602
+  type: 'test'
+  ...
+# Subtest: invalid target and power, insufficient energy
+ok 9 - invalid target and power, insufficient energy
+  ---
+  duration_ms: 0.134914
+  type: 'test'
+  ...
+# Subtest: release and distinct gait
+ok 10 - release and distinct gait
+  ---
+  duration_ms: 0.348886
+  type: 'test'
+  ...
+# Subtest: turncoat damages another agent
+ok 11 - turncoat damages another agent
+  ---
+  duration_ms: 0.274805
+  type: 'test'
+  ...
+# Subtest: assault damages ark, defeat state
+ok 12 - assault damages ark, defeat state
+  ---
+  duration_ms: 0.262796
+  type: 'test'
+  ...
+# Subtest: locales have identical keys
+ok 13 - locales have identical keys
+  ---
+  duration_ms: 0.320583
+  type: 'test'
+  ...
+# Subtest: chief behavior can trigger autonomous imitation
+ok 14 - chief behavior can trigger autonomous imitation
+  ---
+  duration_ms: 0.402317
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 86.019738
+No syntax errors detected in server/public/api.php
+
+HTTP vérifié : health 200 (0.0.2), route inconnue 404, POST 405.
+Chromium/Playwright : ERR_BLOCKED_BY_ADMINISTRATOR http://127.0.0.1:18742/ — BLOQUÉ.
+Registre npm : curl (6) Could not resolve host: registry.npmjs.org — BLOQUÉ.

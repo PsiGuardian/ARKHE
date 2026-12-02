@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "frameSize": 96,
+  "directions": 8,
+  "elevations": [
+    0.28,
+    0.7,
+    1.12
+  ],
+  "worldSize": 2.1,
+  "centerAbovePivot": 0,
+  "actions": {
+    "fly": {
+      "frames": 8,
+      "phasePeriod": 7.330382858376184,
+      "paths": [
+        "sprites/ani-002-fly-0.webp",
+        "sprites/ani-002-fly-1.webp",
+        "sprites/ani-002-fly-2.webp"
+      ]
+    }
+  }
+}

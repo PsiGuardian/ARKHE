@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "assets": [
+    {
+      "id": "ARK-001",
+      "version": "0.1.0",
+      "path": "models/ARK-001.glb",
+      "kind": "model",
+      "status": "prototype",
+      "origin": "Original procedural geometry, tools/create-ark.py",
+      "license": "Original ARKHE project asset; no third-party content",
+      "units": "meters",
+      "up": "Y",
+      "front": "+Z",
+      "materials": [
+        "obsidian",
+        "frame",
+        "maze",
+        "edge",
+        "door",
+        "circuits"
+      ]
+    },
+    {
+      "id": "HUM-001",
+      "version": "0.6.0",
+      "path": "sprites/HUM-001.json",
+      "kind": "sprite-atlas",
+      "origin": "Original ARKHE procedural source baked offline",
+      "license": "Original ARKHE project asset; no third-party content",
+      "usage": "distant LOD and historical labs"
+    },
+    {
+      "id": "ENV-005",
+      "version": "0.2.0",
+      "path": "../js/scene/ecology.js",
+      "kind": "procedural-scene",
+      "status": "prototype",
+      "origin": "Original procedural geometry in web/js/scene/ecology.js",
+      "license": "Original ARKHE project asset; no third-party content"
+    },
+    {
+      "id": "GRD-001",
+      "version": "0.1.0",
+      "path": "sprites/GRD-001.json",
+      "kind": "sprite-atlas",
+      "origin": "Original procedural guardian baked offline",
+      "license": "Original ARKHE project asset; no third-party content"
+    },
+    {
+      "id": "ANI-001",
+      "version": "0.3.0",
+      "path": "models/ANI-001.glb",
+      "kind": "model",
+      "status": "prototype",
+      "origin": "Original procedural GLB, tools/create-mammoth.py and surface_maps.py",
+      "license": "Original ARKHE project asset; no third-party content",
+      "triangles": 10572,
+      "furTriangles": 2444,
+      "animation": "Rigid articulated nodes (head/trunk/legs/tail), JS animation",
+      "limitations": "Not a smooth skinned quadruped; procedural textures, no final artistic validation"
+    },
+    {
+      "id": "ANI-002",
+      "version": "0.1.0",
+      "path": "models/ANI-002.glb",
+      "kind": "model",
+      "origin": "Derived from original ARKHE 0.0.6 bird geometry",
+      "license": "Original ARKHE project asset; no third-party content",
+      "animation": "Rigid articulated nodes animated by FAUNA renderer",
+      "units": "meters",
+      "up": "Y",
+      "front": "+Z"
+    },
+    {
+      "id": "ANI-003",
+      "version": "0.1.0",
+      "path": "models/ANI-003.glb",
+      "kind": "model",
+      "origin": "Derived from original ARKHE 0.0.6 fish geometry, second eye added",
+      "license": "Original ARKHE project asset; no third-party content",
+      "animation": "Rigid articulated nodes animated by FAUNA renderer",
+      "units": "meters",
+      "up": "Y",
+      "front": "+Z"
+    },
+    {
+      "id": "ANI-004",
+      "version": "0.1.0",
+      "path": "models/ANI-004.glb",
+      "kind": "model",
+      "origin": "New original procedural wolf prototype",
+      "license": "Original ARKHE project asset; no third-party content",
+      "animation": "Rigid articulated nodes animated by FAUNA renderer",
+      "units": "meters",
+      "up": "Y",
+      "front": "+Z"
+    },
+    {
+      "id": "HUM-005",
+      "version": "0.0.5",
+      "path": "models/HUM-005.glb",
+      "kind": "model",
+      "origin": "Exact original ARKHE 0.0.5 HUM-001.glb (original procedural generator, retained as create-human-005.py)",
+      "license": "Original ARKHE project asset; no third-party content",
+      "usage": "Near human rendering, historical adult male prototype"
+    },
+    {
+      "id": "HUM-006",
+      "version": "0.1.0",
+      "path": "models/HUM-006.glb",
+      "kind": "model",
+      "origin": "Derived from original ARKHE 0.0.5 generator, tunic and no beard; create-human-006.py",
+      "license": "Original ARKHE project asset; no third-party content",
+      "usage": "Near rendering of women and juveniles; prototype"
+    }
+  ],
+  "humanProcedural": {
+    "schema": 1,
+    "origin": "ARKHE 0.0.2 makeAgent, adapted in MORPHOS 1.1.0",
+    "path": "/MORPHOS/src/anatomy/morphogenesis.js",
+    "license": "Original ARKHE project geometry; Three.js MIT runtime",
+    "kind": "procedural-geometry"
+  }
+}

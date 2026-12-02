@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
+import {JOINTS,poseFor} from '../tools/pose-library.js';
+test('all behavior poses are finite, deterministic and distinct',()=>{const actions=['wander','chicken','gait','laugh','watch','concern','rest','down','turn'];const out=actions.map(a=>poseFor(a,1.3,1,true));assert.equal(new Set(out.map(p=>JSON.stringify(p))).size,actions.length-1); // turn and wander share locomotion
+for(let i=0;i<actions.length;i++){assert.deepEqual(out[i],poseFor(actions[i],1.3,1,true));assert.ok(Object.values(out[i].joints).flat().every(Number.isFinite));}assert.equal(poseFor('gait',1,1,true).gait,true);assert.ok(poseFor('gait',1,1,true).pelvis.y<.6);assert.notDeepEqual(poseFor('turn',1,1,false,.8),poseFor('wander',1,1,false,.8));});
+test('all new reaction labels exist in both locales',()=>{for(const lang of ['fr','en']){const d=JSON.parse(fs.readFileSync(new URL('../web/locales/'+lang+'.json',import.meta.url)));for(const k of ['laugh','concern','imitate','watch','socialTarget'])assert.ok(d[k]);}});

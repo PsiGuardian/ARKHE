@@ -1,0 +1,11 @@
+node_modules/
+web/vendor/
+.env
+*.apk
+*.aab
+releases/
+
+tools/source-models/
+__pycache__/
+*.nbc
+*.nbi
