@@ -13,7 +13,7 @@ export function mountImperium(doc,onNavigation=()=>{}){
  const archives=make('div',{class:'actions'});archives.append(by('save'),footer.querySelector('label[for="restore"]'),by('restore'),by('reset'));
  panels.world.append(settings,by('portalInGameGuide'),by('biosphereInfo'),hint);
  panels.observation.append(by('selection'),modes,by('faunaPanel'),by('vitaPanel'),by('eyeNote'),by('phantasiaInfo'),by('phantasiaSound'));
- panels.influence.append(by('resonancePanel'));
+ panels.influence.append(by('custosPanel'),by('resonancePanel'));
  panels.incarnation.append(by('influence'),by('dominium'));
  const chronicle=make('button',{id:'imperiumChronicle',type:'button','data-i':'inspector'});chronicle.disabled=true;chronicle.addEventListener('click',()=>{if(!by('inspect').disabled)by('inspect').click();});
  panels.chronicles.append(chronicle,by('tracking'));

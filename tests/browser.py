@@ -31,6 +31,12 @@ try:
             page.locator('[data-mode=eyes]').click();assert page.locator('#selection').is_hidden();assert page.locator('#inspector').is_hidden();assert page.locator('#influence').is_hidden()
             page.locator('#step').click();page.wait_for_function("!document.querySelector('#step').disabled")
             page.locator('[data-mode=shoulder]').click();page.locator('[data-mode=free]').click();assert page.locator('#individual').is_visible()
+            page.locator('#imperium-tab-influence').click();assert page.locator('#custosPanel').is_visible();assert page.locator('#resonancePanel').is_hidden()
+            page.locator('#custosPower').select_option('Χ05');assert ' E' in page.locator('#custosQuote').inner_text();assert page.locator('#custosEmit').is_enabled()
+            page.locator('#custosPreview summary').click();assert page.locator('#custosPreview svg circle').count()>0
+            page.locator('#custosEmit').click();page.wait_for_function("document.querySelector('#custosReceipt').textContent.includes('Χ05')")
+            page.locator('#custosLab').click();assert page.locator('#resonancePanel').is_visible();assert page.locator('#custosQuick').is_hidden()
+            page.locator('#custosGame').click();assert page.locator('#custosQuick').is_visible()
             page.locator('#imperium-tab-world').click();page.locator('#lang').select_option('en');page.wait_for_function("document.documentElement.lang === 'en'")
             assert page.locator('#individual').get_attribute('aria-label')=='Individual';page.locator('#imperium-tab-archives').click();assert page.locator('#reset').inner_text()=='New world'
             assert page.locator('#viewport').bounding_box()['height']>0

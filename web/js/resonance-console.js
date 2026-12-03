@@ -50,5 +50,32 @@ export function mountResonance(doc,changed){
   for(const s of model.shapes){const color=s.kind==='draft'?'#dcc38c':'#82c4ca',attrs={fill:s.kind==='draft'?'#dcc38c22':'none',stroke:color,'stroke-width':1.5,'vector-effect':'non-scaling-stroke',...(s.kind==='draft'?{'stroke-dasharray':'4 3'}:{})};if(s.radius===0)node('circle',{...attrs,cx:s.origin.x,cy:s.origin.z,r:size*.009});else if(s.aperture===360)node('circle',{...attrs,cx:s.origin.x,cy:s.origin.z,r:s.radius});else node('path',{...attrs,d:sectorPath(s.origin,s.radius,s.direction,s.aperture)});}
   for(const a of model.actors){const n=node('circle',{cx:a.x,cy:a.z,r:size*(a.selected?.012:.007),fill:a.target||a.selected?'#ffe4a3':'#9eac9d',stroke:a.selected?'#fff':'none','stroke-width':1,'vector-effect':'non-scaling-stroke'}),title=doc.createElementNS(ns,'title');title.textContent='#'+a.id;n.append(title);}
  }
- return Object.freeze({filters:()=>({query:search.value,availableOnly:available.checked}),count:(n,total,ready,t)=>{count.textContent=`${n}/${total} · ${ready} ${t('resonanceExecutable')}`;},reset:()=>log.reset(),rows:()=>log.rows(),restore:rows=>log.restore(rows),record:(kind,result)=>log.record(kind,result),render(model,t,hidden){draw(hidden?{actors:[],shapes:[]}:model);list.replaceChildren(...(hidden?[]:log.rows().reverse().map(r=>el('li',{},`T${r.tick} · ${t('resonanceLog-'+r.kind)}${r.components?' · '+r.components.join(' + '):''}${r.cost!==undefined?' · '+r.cost+' E':''}${r.id?' · '+r.id:''}`))));}});
+ return Object.freeze({placePlot(parent){if(parent){if(plot.parentElement!==parent)parent.append(plot);}else if(plot.previousElementSibling!==by('waveQuote'))by('waveQuote').after(plot);},filters:()=>({query:search.value,availableOnly:available.checked}),count:(n,total,ready,t)=>{count.textContent=`${n}/${total} · ${ready} ${t('resonanceExecutable')}`;},reset:()=>log.reset(),rows:()=>log.rows(),restore:rows=>log.restore(rows),record:(kind,result)=>log.record(kind,result),render(model,t,hidden){draw(hidden?{actors:[],shapes:[]}:model);list.replaceChildren(...(hidden?[]:log.rows().reverse().map(r=>el('li',{},`T${r.tick} · ${t('resonanceLog-'+r.kind)}${r.components?' · '+r.components.join(' + '):''}${r.cost!==undefined?' · '+r.cost+' E':''}${r.id?' · '+r.id:''}`))));}});
+}
+
+// CUSTOS: a curated view of the existing native catalogue, never a new power registry.
+export const CUSTOS_IDS=Object.freeze(['Χ01','Χ02','Χ04','Χ05','Ψ01','Ψ03','Λ09']);
+export function custosEntries(catalog,executable){return CUSTOS_IDS.map(id=>catalog.find(w=>w.id===id)).filter(w=>w&&executable.includes(w.id));}
+export function custosQuote({view,actor,id,amplitude,duration,entries,planner}){
+ if(!view||!actor||typeof actor.key!=='string'||!actor.key||!view.actors.some(a=>a.key===actor.key&&a.agentId===actor.agentId)||!entries.some(e=>e.id===id))return null;
+ const spec={version:2,components:[{id,amplitude,action:null}],target:{mode:'individual',agentId:actor.agentId,radius:0},duration,signal:'continuous',propagation:'direct',delay:0,period:1};
+ const plan=planner(spec);return {worldId:view.worldId,tick:view.tick,key:actor.key,spec,plan};
+}
+export function sameCustosQuote(a,b){return !!a&&!!b&&JSON.stringify(a)===JSON.stringify(b);}
+export function mountCustos(doc,{entries,changed,selectTarget,submit,syncOptions}){
+ const by=id=>doc.getElementById(id),root=by('custosPanel'),lab=by('resonancePanel'),power=by('custosPower'),target=by('custosTarget');let laboratory=false,quote=null;
+ for(const e of entries){const n=doc.createElement('option');n.value=e.id;n.textContent=e.name;power.append(n);}
+ function mode(value){laboratory=value;quote=null;changed();}
+ by('custosGame').onclick=()=>mode(false);by('custosLab').onclick=()=>mode(true);
+ target.onchange=()=>selectTarget(target.value||null);target.onblur=()=>queueMicrotask(changed);power.onchange=changed;for(const n of [by('custosAmplitude'),by('custosDuration')]){n.oninput=changed;n.onchange=changed;}
+ by('custosEmit').onclick=()=>{if(quote&&!by('custosEmit').disabled)submit(quote);};
+ return Object.freeze({get laboratory(){return laboratory;},values:()=>({id:power.value,amplitude:Number(by('custosAmplitude').value),duration:Number(by('custosDuration').value)}),sync({visible,enabled,actors=[],selected=null,offer=null,error='',activity='',receipt='',t}){
+  root.hidden=!visible;lab.hidden=!visible||!laboratory;by('custosQuick').hidden=laboratory;by('custosGame').setAttribute('aria-pressed',String(!laboratory));by('custosLab').setAttribute('aria-pressed',String(laboratory));quote=visible&&enabled&&!laboratory?offer:null;
+  if(!visible){by('custosQuote').textContent='';by('custosActivity').textContent='';by('custosReceipt').textContent='';by('custosEmit').disabled=true;syncOptions(target,[],'');return;}
+  for(const n of power.options){const label=n.value+' — '+t('custos-'+n.value);if(n.textContent!==label)n.textContent=label;}
+  syncOptions(target,actors,selected??'');if(target.value!==(selected??'')){quote=null;offer=null;error=t('custosStale');}target.disabled=!enabled;for(const n of [power,by('custosAmplitude'),by('custosDuration')])n.disabled=!enabled||!entries.length;
+  by('custosDescription').textContent=power.value?t('spectrum-'+power.value):t('custosUnavailable');
+  by('custosQuote').textContent=offer?`${t('resonanceEstimate')}: ${offer.plan.cost} E · ${offer.plan.targetIds.length} ${t('resonanceTargets')} · T${offer.plan.startTick} → T${offer.plan.endTick}`:error?`${t('custosQuoteUnavailable')}: ${error}`:t('resonanceSelect');
+  by('custosEmit').disabled=!quote;by('custosActivity').textContent=activity;by('custosReceipt').textContent=receipt;
+ }});
 }

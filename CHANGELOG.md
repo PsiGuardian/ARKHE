@@ -1,3 +1,6 @@
+### Développement 0.0.51 — CUSTOS A (TUTELA, candidat non distribué)
+Mode Jeu contextuel, sept raccourcis natifs, devis lié à la cible et revalidé avant émission, aperçu spatial et laboratoire conservé. 217 tests ARKHÉ, 24 recettes DOM ; WebGL ouvert. Voir [rapport CUSTOS](docs/CUSTOS-A.md).
+
 ### Développement 0.0.50 — PORTALIS B (REDITUS, candidat non distribué)
 Retour après checkpoint nommé vérifié et exclusif, préférences locales, dernier point, guide contextuel et reprise répétée. 211 tests ARKHÉ, 12 recettes DOM, 561 empreintes runtime ; recette WebGL et COUPLING #5 ouvertes. Voir [rapport REDITUS](docs/PORTALIS-B.md).
 
