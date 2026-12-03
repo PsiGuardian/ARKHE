@@ -1,3 +1,4 @@
+import {gaitTransition} from '../performance.js';
 import {humanMorphology,humanoidPose,humanAppearance} from '../../../../Coupling/adapters/morphos/human-visual.js';
 export {humanAppearance};
 import {nativePartShape} from '../../../../Coupling/adapters/morphos/dominium-visual.js';
@@ -21,6 +22,6 @@ export function createHumanProcedural(T){
   }
   if(m.held){m.held.scale.setScalar(1/size);m.held.position.z=.04/size;}
  }
- function draw(m,{size,distance,moving,action,parts,episode=null,phase=0}){m.model.scale.setScalar(size);const pose=humanoidPose(m.profile,{distance,scale:size,moving,action,held:!!parts?.length,episode,phase});for(const [id,x] of Object.entries(pose.angles))m.joints.get(id).rotation.x=x;for(const side of ['L','R'])m.joints.get('shoulder'+side).rotation.z=pose.shoulderSpread[side];m.joints.get('head').rotation.x=pose.headPitch;equip(m,parts,size);return pose;}
+ function draw(m,{size,distance,moving,action,parts,episode=null,phase=0,dt}){m.model.scale.setScalar(size);const target=humanoidPose(m.profile,{distance,scale:size,moving,action,held:!!parts?.length,episode,phase}),{pose}=gaitTransition(m,target,moving,dt);for(const [id,x] of Object.entries(pose.angles))m.joints.get(id).rotation.x=x;for(const side of ['L','R'])m.joints.get('shoulder'+side).rotation.z=pose.shoulderSpread[side];m.joints.get('head').rotation.x=pose.headPitch;equip(m,parts,size);return pose;}
  return {build,sync,draw,remove,dispose(){for(const g of Object.values(geometries))g.dispose();for(const m of materials.values())m.dispose();materials.clear();}};
 }

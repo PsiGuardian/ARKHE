@@ -18,6 +18,13 @@ export function smoothCamera(previous,next,dt,snap=false){
  const blend=(p,q)=>p.map((x,i)=>x+(q[i]-x)*a);
  return {position:blend(previous.position,next.position),look:blend(previous.look,next.look)};
 }
+// Compensate translation of the same tracked visual anchor before smoothing orbit.
+// Subjective camera remains exact; switching targets must not inherit displacement.
+export function trackingCamera(state,next,dt,{identity=null,anchor=null,snap=false}={}){
+ let previous=state.pose;const same=identity!==null&&state.identity===identity&&anchor&&state.anchor;
+ if(previous&&same&&!snap&&Number.isFinite(dt)&&dt>0){const delta=anchor.map((v,i)=>v-state.anchor[i]);previous={position:previous.position.map((v,i)=>v+delta[i]),look:previous.look.map((v,i)=>v+delta[i])};}
+ const pose=smoothCamera(previous,next,dt,snap);state.pose=pose;state.identity=identity;state.anchor=anchor?[...anchor]:null;return pose;
+}
 export function mountOculus(doc,{focus,fronts}){
  const ns='http://www.w3.org/2000/svg',el=(tag,attrs={})=>{const n=doc.createElement(tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n;};
  const root=el('details',{id:'oculusAtlas'}),summary=el('summary',{'data-i':'oculusAtlas'}),controls=el('div',{class:'actions'}),group=el('select',{'data-aria':'oculusGroup'}),site=el('select',{'data-aria':'oculusSite'}),groupFocus=el('button',{type:'button','data-i':'oculusFrameGroup'}),siteFocus=el('button',{type:'button','data-i':'oculusFrameSite'}),toggle=el('input',{type:'checkbox',checked:''}),label=el('label'),legend=el('small',{'data-i':'oculusLegend'}),detail=el('small'),svg=doc.createElementNS(ns,'svg');

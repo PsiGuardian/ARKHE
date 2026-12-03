@@ -1,3 +1,6 @@
+### Développement 0.0.49 — FLUIDITAS D (CONVERGENTIA, candidat non distribué)
+Transitions de jambes, suivi caméra, statistiques de convergence et cache de matrices statiques. 202 tests ARKHÉ ; deux benchmarks CPU mixtes, WebGL bloqué, pins inchangés. Voir [rapport CONVERGENTIA](docs/FLUIDITAS-D.md).
+
 ### Développement 0.0.49 — FLUIDITAS C (MOTILITAS, candidat non distribué)
 Projection continue instrumentée, échelle de phase de marche corrigée, horloge visuelle bornée, cache de couleurs des instances et réduction des allocations. 192 tests ARKHÉ, 8 recettes DOM, benchmark CPU à effectif fixe ; WebGL réel et pin non promus. Voir [rapport MOTILITAS](docs/FLUIDITAS-C.md).
 

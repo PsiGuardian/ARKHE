@@ -3,7 +3,8 @@ import {TIME_RATES,timePlan} from './observation.js';
 export const TICK_INTERVAL_MS=700;
 const validTime=now=>Number.isFinite(now)&&now>=0;
 export class SimulationClock{
- #running=false;#rate=1;#due=0;#last=0;#motionSince=null;#lastMotionWait=0;
+ #running=false;#rate=1;#due=0;#last=0;#motionSince=null;#lastMotionWait=0;#waitSamples=new Float64Array(256);#waitIndex=0;#waitCount=0;
+ get motionWaitReport(){const values=Array.from(this.#waitSamples.subarray(0,this.#waitCount)).sort((a,b)=>a-b);return values.length?{count:values.length,p95:values[Math.ceil(.95*values.length)-1],max:values.at(-1)}:null;}
  get running(){return this.#running;}get rate(){return this.#rate;}get motionWaitMs(){return this.#motionSince===null?0:this.#last-this.#motionSince;}get lastMotionWaitMs(){return this.#lastMotionWait;}
  setRate(rate){if(!TIME_RATES.includes(rate))throw Error('Invalid time rate');if(rate!==this.#rate){this.#motionSince=null;this.#lastMotionWait=0;}this.#rate=rate;}
  play(now){if(!validTime(now)||now<this.#last)throw Error('Invalid clock time');if(this.#running)return;this.#last=now;this.#due=now+TICK_INTERVAL_MS;this.#running=true;}
@@ -13,7 +14,7 @@ export class SimulationClock{
   if(!validTime(now)||now<this.#last)return null;this.#last=now;
   if(!this.#running||busy||now<this.#due){this.#motionSince=null;return null;}
   const plan=timePlan(this.#rate,settled);if(!plan.ticks){if(this.#motionSince===null)this.#motionSince=now;return null;}
-  this.#lastMotionWait=this.motionWaitMs;this.#motionSince=null;
+  this.#lastMotionWait=this.motionWaitMs;if(this.#rate===1){this.#waitSamples[this.#waitIndex]=this.#lastMotionWait;this.#waitIndex=(this.#waitIndex+1)%this.#waitSamples.length;this.#waitCount=Math.min(this.#waitCount+1,this.#waitSamples.length);}this.#motionSince=null;
   // No catch-up debt: one bounded native request, even after a long stall.
   this.#due=now+TICK_INTERVAL_MS;return plan;
  }

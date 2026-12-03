@@ -62,6 +62,19 @@ export function syncSelectValue(select,value){if(select.value!==value&&select.ow
 export function turnHeading(previous,target,dt){if(!Number.isFinite(previous))return target;const delta=Math.atan2(Math.sin(target-previous),Math.cos(target-previous)),step=8*Math.max(0,Math.min(.1,dt));return previous+Math.max(-step,Math.min(step,delta));}
 // Accelerated batches are visually approached, never teleported. Normal speed unchanged.
 export function catchupSpeed(base,distance,accelerated){return accelerated?Math.max(base,distance/.7):base;}
+// Presentation-only gait transition; the native pose remains the target.
+// A short interpolation of displayed leg angles is not a contact/IK solution.
+export const GAIT_BLEND_SECONDS=.18;
+const GAIT_JOINTS=['hipL','kneeL','ankleL','hipR','kneeR','ankleR'];
+export function gaitTransition(state,pose,moving,dt,pelvis=null){
+ const prev=state.gaitDisplay;
+ if(!prev||dt===undefined){state.gaitDisplay={moving,pose,pelvis,from:null,elapsed:0};return {pose,pelvis,active:false};}
+ const changed=prev.moving!==moving,from=changed?{pose:prev.pose,pelvis:prev.pelvis}:prev.from;
+ const elapsed=from?Math.min(GAIT_BLEND_SECONDS,(changed?0:prev.elapsed)+Math.max(0,Math.min(.1,Number.isFinite(dt)?dt:0))):0;
+ let shown=pose,y=pelvis;
+ if(from&&elapsed<GAIT_BLEND_SECONDS){const q=elapsed/GAIT_BLEND_SECONDS,a=q*q*(3-2*q);const angles={...pose.angles};for(const k of GAIT_JOINTS)angles[k]=from.pose.angles[k]+(pose.angles[k]-from.pose.angles[k])*a;shown={...pose,angles};if(Number.isFinite(pelvis)&&Number.isFinite(from.pelvis))y=from.pelvis+(pelvis-from.pelvis)*a;}
+ const active=!!from&&elapsed<GAIT_BLEND_SECONDS;state.gaitDisplay={moving,pose:shown,pelvis:y,from:active?from:null,elapsed:active?elapsed:0};return {pose:shown,pelvis:y,active};
+}
 // Do not restart an accelerated interpolation on a metadata-only receipt.
 export function sameMotionTarget(a,b,vertical=false){return !!a&&!!b&&a.x===b.x&&a.z===b.z&&(!vertical||a.y===b.y);}
 export function shouldRetargetMotion(m,actor,lag,vertical=false){return !m.motionSnapshot||!sameMotionTarget(m.actor,actor,vertical)||lag<1e-7;}

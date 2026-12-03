@@ -1,6 +1,7 @@
 // Renderer-owned view of native REPRESENTATION. No actor, inventory or biology mutation.
 import {humanUnitMesh,compileHuman3D,humanActionPose,humanoidPose,selectHumanLOD} from '../../../../Coupling/adapters/morphos/human-visual.js';
 import {nativePartShape} from '../../../../Coupling/adapters/morphos/dominium-visual.js';
+import {gaitTransition} from '../performance.js';
 const check=(x,m)=>{if(!x)throw Error('MORPHOS client: '+m);};
 export function createNativeRenderFeed(){
  let world=null,tick=null,rows=new Map();
@@ -24,28 +25,31 @@ export function createHumanNative(T,feed,scene){
  function geometry(key){if(!geometries.has(key)){const [kind,lod]=key.split(':'),m=humanUnitMesh(kind,lod),g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(m.positions,3));g.setAttribute('normal',new T.Float32BufferAttribute(m.normals,3));g.setIndex(m.indices);g.computeBoundingSphere();geometries.set(key,g);}return geometries.get(key);}
  let frameOpen=false;
  function beginFrame(){check(!frameOpen,'nested frame');frameOpen=true;scene.updateWorldMatrix(true,false);sceneInverse.copy(scene.matrixWorld).invert();for(const b of batches.values())b.used=0;}
- function allocate(key,capacity){const mesh=new T.InstancedMesh(geometry(key),material,capacity);mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);mesh.count=0;mesh.receiveShadow=true;mesh.frustumCulled=false;mesh.raycast=()=>{};mesh.name='MORPHOS:'+key;scene.add(mesh);const colors=new Uint32Array(capacity);colors.fill(0xffffffff);return {mesh,capacity,used:0,colors,colorDirty:false};}
- function append(key,matrix,c){
+ function allocate(key,capacity){const mesh=new T.InstancedMesh(geometry(key),material,capacity);mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);mesh.count=0;mesh.receiveShadow=true;mesh.frustumCulled=false;mesh.raycast=()=>{};mesh.name='MORPHOS:'+key;scene.add(mesh);const colors=new Uint32Array(capacity);colors.fill(0xffffffff);return {mesh,capacity,used:0,colors,colorDirty:false,tokens:new Array(capacity),indices:new Int32Array(capacity),matrixDirty:false};}
+ function append(key,buffer,index,c,token){
   let b=batches.get(key);if(!b){b=allocate(key,32);batches.set(key,b);}
-  if(b.used===b.capacity){const n=allocate(key,b.capacity*2);n.used=b.used;n.colors.set(b.colors);n.mesh.instanceMatrix.array.set(b.mesh.instanceMatrix.array);if(b.mesh.instanceColor){n.mesh.instanceColor=new T.InstancedBufferAttribute(new Float32Array(n.capacity*3),3);n.mesh.instanceColor.setUsage(T.DynamicDrawUsage);n.mesh.instanceColor.array.set(b.mesh.instanceColor.array);}b.mesh.removeFromParent();b.mesh.dispose();b=n;batches.set(key,b);}
-  b.mesh.setMatrixAt(b.used,matrix);if(b.colors[b.used]!==c){b.mesh.setColorAt(b.used,color.setHex(c));b.colors[b.used]=c;b.colorDirty=true;}b.used++;
+  if(b.used===b.capacity){const n=allocate(key,b.capacity*2);n.used=b.used;n.colors.set(b.colors);for(let i=0;i<b.used;i++)n.tokens[i]=b.tokens[i];n.indices.set(b.indices);n.matrixDirty=true;n.mesh.instanceMatrix.array.set(b.mesh.instanceMatrix.array);if(b.mesh.instanceColor){n.mesh.instanceColor=new T.InstancedBufferAttribute(new Float32Array(n.capacity*3),3);n.mesh.instanceColor.setUsage(T.DynamicDrawUsage);n.mesh.instanceColor.array.set(b.mesh.instanceColor.array);}b.mesh.removeFromParent();b.mesh.dispose();b=n;batches.set(key,b);}
+  if(!token||b.tokens[b.used]!==token||b.indices[b.used]!==index){b.mesh.setMatrixAt(b.used,instance.multiplyMatrices(world,readMatrix(buffer,index)));b.tokens[b.used]=token;b.indices[b.used]=index;b.matrixDirty=true;}if(b.colors[b.used]!==c){b.mesh.setColorAt(b.used,color.setHex(c));b.colors[b.used]=c;b.colorDirty=true;}b.used++;
  }
- function endFrame(){check(frameOpen,'frame not open');for(const b of batches.values()){b.mesh.count=b.used;b.mesh.visible=b.used>0;if(b.used){b.mesh.instanceMatrix.needsUpdate=true;if(b.colorDirty)b.mesh.instanceColor.needsUpdate=true;b.colorDirty=false;}}frameOpen=false;}
+ function endFrame(){check(frameOpen,'frame not open');for(const b of batches.values()){for(let i=b.used;i<b.mesh.count;i++)b.tokens[i]=null;b.mesh.count=b.used;b.mesh.visible=b.used>0;if(b.used){if(b.matrixDirty)b.mesh.instanceMatrix.needsUpdate=true;b.matrixDirty=false;if(b.colorDirty)b.mesh.instanceColor.needsUpdate=true;b.colorDirty=false;}}frameOpen=false;}
  const profile=actor=>{const p=feed.get('human',actor.agentId);check(p?.geometry?.profile&&p.geometryStatus==='available','human geometry unavailable');return p.geometry.profile;};
- function compile(m,p){if(m.profile===p)return;m.profile=p;m.rig=compileHuman3D(p);m.buffer=new Float64Array(m.rig.layout('near').matrixCount*16);m.staticLayout=null;}
+ function compile(m,p){if(m.profile===p)return;m.profile=p;m.rig=compileHuman3D(p);m.buffer=new Float64Array(m.rig.layout('near').matrixCount*16);m.staticLayout=null;m.gaitDisplay=null;m.staticToken=null;}
  function build(root,actor){const model=new T.Group();model.userData.morphosNative=true;root.add(model);const m={model,profile:null,held:null,heldKey:null,lod:'mid',staticLayout:null};compile(m,profile(actor));return m;}
  function sync(root,m,actor){compile(m,profile(actor));return m;}
  function readMatrix(buffer,i){const o=i*16;return local.set(buffer[o],buffer[o+1],buffer[o+2],buffer[o+3],buffer[o+4],buffer[o+5],buffer[o+6],buffer[o+7],buffer[o+8],buffer[o+9],buffer[o+10],buffer[o+11],buffer[o+12],buffer[o+13],buffer[o+14],buffer[o+15]);}
  function removeHeld(m){if(m.held){m.held.removeFromParent();m.held.geometry.dispose();m.held.material.dispose();m.held=null;}}
- function draw(m,{distance=0,moving=false,parts=null,episode=null,phase=0,lod='near',distanceM=null}={}){
+ function draw(m,{distance=0,moving=false,parts=null,episode=null,phase=0,lod='near',distanceM=null,dt}={}){
   check(frameOpen,'draw outside frame');
   if(distanceM!==null)lod=selectHumanLOD(distanceM,m.lod,{nearM:12,farM:35,hysteresisM:2});m.lod=lod;
   const p=m.profile,held=!!parts?.length,cycle=((phase%1)+1)%1,cacheable=!moving&&!episode;
   let pose,layout;
   if(cacheable&&m.staticLayout?.lod===lod&&m.staticLayout.held===held){({pose,layout}=m.staticLayout);}
-  else{pose=episode&&!moving?humanoidPose(p,{moving:false,episode,phase,held}):humanActionPose(p,{action:moving?'walk':held?'carry':'idle',distance,phase:cycle});layout=m.rig.write(pose,{lod,buffer:m.buffer});m.staticLayout=cacheable?{lod,held,pose,layout}:null;}
+  else{const target=episode&&!moving?humanoidPose(p,{moving:false,episode,phase,held}):humanActionPose(p,{action:moving?'walk':held?'carry':'idle',distance,phase:cycle});const blended=gaitTransition(m,target,moving,dt);pose=blended.pose;layout=m.rig.write(pose,{lod,buffer:m.buffer});m.staticLayout=cacheable&&!blended.active?{lod,held,pose,layout}:null;}
+  // Slot identity includes the exact static layout and scene-local transform.
+  // Reordered/culling/LOD/growth changes invalidate it; dynamic poses always write.
   m.model.updateWorldMatrix(true,false);world.multiplyMatrices(sceneInverse,m.model.matrixWorld);
-  for(const x of layout.instances)append(x.meshKey,instance.multiplyMatrices(world,readMatrix(m.buffer,x.matrixIndex)),x.color);
+  let token=null;if(m.staticLayout){if(m.staticToken?.layout!==m.staticLayout||!m.staticToken.world.equals(world))m.staticToken={layout:m.staticLayout,world:world.clone()};token=m.staticToken;}else m.staticToken=null;
+  for(const x of layout.instances)append(x.meshKey,m.buffer,x.matrixIndex,x.color,token);
   const part=parts?.length===1?parts[0]:null,key=part?JSON.stringify(part):null;
   if(key!==m.heldKey){removeHeld(m);if(part){const {bounds}=nativePartShape(part,{held:true}),dims=bounds.max.map((v,i)=>v-bounds.min[i]);m.held=new T.Mesh(new T.BoxGeometry(...dims),new T.MeshStandardMaterial({color:0x70736b,roughness:.92}));m.held.userData.placement='visual-socket-not-physical-grip';m.model.add(m.held);}m.heldKey=key;}
   if(m.held){const socket=layout.sockets.find(x=>x.id==='gripR');m.held.matrixAutoUpdate=false;m.held.matrix.copy(readMatrix(m.buffer,socket.matrixIndex));m.held.matrixWorldNeedsUpdate=true;}
