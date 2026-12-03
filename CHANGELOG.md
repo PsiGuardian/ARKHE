@@ -1,3 +1,6 @@
+### Développement 0.0.50 — PORTALIS A (LIMEN, candidat non distribué)
+Accueil, choix explicite création/reprise, graine autorisée, bibliothèque et import MEMORIA, réglages FR/EN, guide facultatif. 206 tests ARKHÉ, 12 recettes DOM ; recette WebGL ouverte et pins inchangés. Voir [rapport PORTALIS](docs/PORTALIS-A.md).
+
 ### Développement 0.0.49 — FLUIDITAS D (CONVERGENTIA, candidat non distribué)
 Transitions de jambes, suivi caméra, statistiques de convergence et cache de matrices statiques. 202 tests ARKHÉ ; deux benchmarks CPU mixtes, WebGL bloqué, pins inchangés. Voir [rapport CONVERGENTIA](docs/FLUIDITAS-D.md).
 

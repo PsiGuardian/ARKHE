@@ -21,7 +21,9 @@ try:
         for width,height in [(1080,620),(390,844),(844,390),(320,568)]:
             page=browser.new_page(viewport={'width':width,'height':height});errors=[];remote=[]
             page.on('pageerror',lambda e: errors.append(str(e)));page.on('request',lambda r: remote.append(r.url) if not r.url.startswith(BASE) and not r.url.startswith('blob:') else None)
-            page.goto(BASE);page.wait_for_function("document.querySelector('#notice').hidden",timeout=30000)
+            page.goto(BASE);page.wait_for_function("!document.querySelector('#portalNew').disabled",timeout=30000)
+            assert page.locator('#portal').is_visible();assert page.locator('canvas').count()==0
+            page.locator('#portalNew').click();page.wait_for_function("document.querySelector('#portal').hidden && document.querySelector('#notice').hidden",timeout=30000)
             assert page.locator('canvas').count()==1
             page.locator('#imperium-tab-observation').click()
             page.locator('#individual').select_option(index=1);assert page.locator('[data-mode=follow]').get_attribute('aria-pressed')=='true'

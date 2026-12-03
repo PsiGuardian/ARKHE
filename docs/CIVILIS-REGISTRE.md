@@ -34,7 +34,7 @@ Les lots sans preuve restent planifiés. Une publication partielle ne vaut pas r
 |---|---|---|---|
 | 0.0.48 | IDENTITAS | Publié partiel ; anatomie en attente | [Rapport](IDENTITAS.md), [MORPHOS#2](https://github.com/PsiGuardian/MORPHOS/issues/2) |
 | 0.0.49 | FLUIDITAS | Développement partiel, non distribué | [FLUIDITAS A](FLUIDITAS-A.md) · [CONTINUITAS B](FLUIDITAS-B.md) · [MOTILITAS C](FLUIDITAS-C.md) · [CONVERGENTIA D](FLUIDITAS-D.md) : instrumentation, focus, reprise, projection et transitions ; recette WebGL et pins ouverts |
-| 0.0.50 | PORTALIS | À faire | À documenter |
+| 0.0.50 | PORTALIS | Développement partiel, non distribué | [LIMEN A](PORTALIS-A.md) : accueil, création/reprise, réglages et guide ; recette intégrée ouverte |
 | 0.0.51 | CUSTOS | À faire | À documenter |
 | 0.0.52 | AESTHETICA | À faire | À documenter |
 | 0.0.53 | AMBIENTIA | À faire | À documenter |

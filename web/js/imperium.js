@@ -35,3 +35,25 @@ export function mountImperium(doc,onNavigation=()=>{}){
  body.hidden=true;footer.dataset.imperiumCollapsed='true';
  return Object.freeze({sync,show,get active(){return active;}});
 }
+
+// PORTALIS: UI intent only. No native session creation, storage writes or ticks here.
+export function parsePortalSeed(value){
+ if(typeof value!=='string'||!/^\d{1,10}$/.test(value.trim()))throw Error('Invalid seed');
+ const seed=Number(value.trim());if(!Number.isSafeInteger(seed)||seed<0||seed>4294967295)throw Error('Invalid seed');return seed;
+}
+export function mountPortalis(doc,{enter,translate,onLanguage,onQuality}){
+ const by=id=>doc.getElementById(id),root=by('portal'),game=by('game'),title=by('portalTitle'),select=by('portalSaved'),file=by('portalImport');
+ let ready=false,busy=false,closed=false,available=null,groups=[],status='portalLoading',detail='',selected=null,settingsBusy=false;
+ const t=key=>translate(key),option=(label,value)=>{const n=doc.createElement('option');n.textContent=label;n.value=value;return n;};
+ function current(){return groups.flatMap(g=>g.points).find(p=>p.id===select.value)||null;}
+ function controls(){if(closed)return;const enabled=ready&&!busy&&!settingsBusy;root.setAttribute('aria-busy',String(busy||settingsBusy));by('portalSeed').disabled=!enabled;by('portalNew').disabled=!enabled;select.disabled=!enabled||!available||!groups.length;by('portalResume').disabled=!enabled||!available||!current();file.disabled=!enabled;by('portalLang').disabled=busy||settingsBusy;by('portalQuality').disabled=busy||settingsBusy;const p=current();by('portalSaveInfo').textContent=p?`${p.worldId} · ${t('tick')} ${p.tick} · ${t('memoriaAgents')} ${p.population} · ${p.profile}`:'';by('portalLibraryStatus').textContent=available===null?'':available?(groups.length?'':t('portalEmpty')):t('portalStorageUnavailable');by('portalStatus').textContent=t(status)+(detail?' : '+detail:'');}
+ function rebuild(){if(closed)return;const prior=select.value||selected;const nodes=[option(t('portalChoose'),'')];for(const g of groups){const group=doc.createElement('optgroup');group.label=g.name===g.worldId?g.worldId:g.name+' · '+g.worldId;for(const p of g.points)group.append(option(`${p.automatic?t('saveAutoName'):p.name} · ${t('tick')} ${p.tick} · ${new Date(p.updatedAt).toLocaleString(doc.documentElement.lang)}`,p.id));nodes.push(group);}select.replaceChildren(...nodes);select.value=groups.some(g=>g.points.some(p=>p.id===prior))?prior:'';selected=select.value;controls();}
+ function block(reason){ready=false;status='portalFatal';detail=reason;controls();}
+ async function launch(kind){if(!ready||busy||settingsBusy||closed)return false;let intent;try{if(kind==='new')intent={kind,seed:parsePortalSeed(by('portalSeed').value)};else if(kind==='resume'){const point=current();if(!available||!point)return false;intent={kind,id:point.id};}else if(kind==='import'){const chosen=file.files[0];if(!chosen)return false;intent={kind,file:chosen};}else return false;}catch{status='portalSeedInvalid';detail='';controls();by('portalSeed').focus();return false;}
+  busy=true;status='portalStarting';detail='';controls();try{await enter(Object.freeze(intent));closed=true;root.hidden=true;game.inert=false;game.removeAttribute('aria-hidden');game.classList.add('portal-entered');by('viewport').focus({preventScroll:true});return true;}catch(error){if(ready){status='portalFailed';detail=String(error?.message??error);}return false;}finally{busy=false;file.value='';controls();}}
+ by('portalCreate').addEventListener('submit',e=>{e.preventDefault();void launch('new');});by('portalResume').addEventListener('click',()=>void launch('resume'));file.addEventListener('change',()=>void launch('import'));select.addEventListener('change',()=>{selected=select.value;controls();});
+ by('portalLang').addEventListener('change',async()=>{if(busy||settingsBusy||closed)return;settingsBusy=true;controls();try{await onLanguage(by('portalLang').value);}catch(error){status='failure';detail=String(error?.message??error);by('portalLang').value=doc.documentElement.lang;}finally{settingsBusy=false;controls();}});
+ by('portalQuality').addEventListener('change',()=>{if(!busy&&!settingsBusy&&!closed)onQuality(by('portalQuality').value);});
+ game.inert=true;game.setAttribute('aria-hidden','true');root.hidden=false;title.focus({preventScroll:true});controls();
+ return Object.freeze({setReady(){if(closed)return;ready=true;status='portalReady';detail='';controls();if(doc.activeElement===title)by('portalNew').focus({preventScroll:true});},setLibrary(next,ok){groups=next;available=ok;rebuild();},localized(){rebuild();},block,get closed(){return closed;}});
+}
