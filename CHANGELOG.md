@@ -1,3 +1,6 @@
+### Développement 0.0.51 — CUSTOS B (POTESTAS, candidat non distribué)
+Favoris contextuels, préparation collective native, marqueurs de devis et programmes, résistance et notifications observationnelles. 222 tests ARKHÉ, 28 recettes DOM ; WebGL ouvert. Voir [rapport POTESTAS](docs/CUSTOS-B.md).
+
 ### Développement 0.0.51 — CUSTOS A (TUTELA, candidat non distribué)
 Mode Jeu contextuel, sept raccourcis natifs, devis lié à la cible et revalidé avant émission, aperçu spatial et laboratoire conservé. 217 tests ARKHÉ, 24 recettes DOM ; WebGL ouvert. Voir [rapport CUSTOS](docs/CUSTOS-A.md).
 

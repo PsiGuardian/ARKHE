@@ -432,5 +432,12 @@
   "custos-Ψ01": "Visual mirage",
   "custos-Ψ03": "Auditory echo",
   "custos-Λ09": "Social openness",
-  "custosQuoteUnavailable": "Quote unavailable"
+  "custosQuoteUnavailable": "Quote unavailable",
+  "potestasTitle": "Ψ favorites",
+  "potestasFavorite": "Favorite",
+  "potestasRadius": "Radius (m, 0 = individual)",
+  "potestasSchedules": "Native schedules",
+  "potestasAdded": "Schedules appeared",
+  "potestasRemoved": "Schedules no longer projected",
+  "potestasLegend": "Rings: cyan = quote, purple = native schedule, gold = selection (outside influence)."
 }

@@ -432,5 +432,12 @@
   "custos-Ψ01": "Mirage visuel",
   "custos-Ψ03": "Écho sonore",
   "custos-Λ09": "Ouverture sociale",
-  "custosQuoteUnavailable": "Devis indisponible"
+  "custosQuoteUnavailable": "Devis indisponible",
+  "potestasTitle": "Favoris Ψ",
+  "potestasFavorite": "Favori",
+  "potestasRadius": "Rayon (m, 0 = individu)",
+  "potestasSchedules": "Programmes natifs",
+  "potestasAdded": "Programmes apparus",
+  "potestasRemoved": "Programmes retirés de la projection",
+  "potestasLegend": "Anneaux : cyan = devis, violet = programme natif, or = sélection (hors influence)."
 }
