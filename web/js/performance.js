@@ -62,6 +62,11 @@ export function syncSelectValue(select,value){if(select.value!==value&&select.ow
 export function turnHeading(previous,target,dt){if(!Number.isFinite(previous))return target;const delta=Math.atan2(Math.sin(target-previous),Math.cos(target-previous)),step=8*Math.max(0,Math.min(.1,dt));return previous+Math.max(-step,Math.min(step,delta));}
 // Accelerated batches are visually approached, never teleported. Normal speed unchanged.
 export function catchupSpeed(base,distance,accelerated){return accelerated?Math.max(base,distance/.7):base;}
+// Do not restart an accelerated interpolation on a metadata-only receipt.
+export function sameMotionTarget(a,b,vertical=false){return !!a&&!!b&&a.x===b.x&&a.z===b.z&&(!vertical||a.y===b.y);}
+export function shouldRetargetMotion(m,actor,lag,vertical=false){return !m.motionSnapshot||!sameMotionTarget(m.actor,actor,vertical)||lag<1e-7;}
+// Read-only convergence statistics. Horizontal human distance, 3D animal distance.
+export function motionSummary(models,vertical=false){let count=0,pending=0,maxLagM=0;for(const m of models){count++;const a=m.actor,d=vertical?Math.hypot(m.x-a.x,m.y-a.y,m.z-a.z):Math.hypot(m.x-a.x,m.z-a.z);if(d>=1e-7)pending++;maxLagM=Math.max(maxLagM,d);}return {count,pending,maxLagM};}
 
 // Client-only diagnostics. Milliseconds on a monotonic clock; never a simulation input.
 const NAMES=Object.freeze(['frame','draw','foregroundWait','backgroundWait','foregroundJob','backgroundJob','nativeRoundTrip','projection']);

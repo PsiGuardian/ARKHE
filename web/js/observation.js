@@ -64,14 +64,23 @@ export function createVisualClock(){
   return {now:now/1000,dt};
  };
 }
-export function advanceLocomotion(m,target,dt,speed=WALK_SPEED){
+// In-place variant is restricted to renderer-owned motion state; never pass a native actor.
+export function advanceLocomotionInto(m,target,dt,speed=WALK_SPEED){
  if(!Number.isFinite(dt)||dt<0||!Number.isFinite(speed)||speed<=0)throw Error('Invalid visual clock');
+ if(dt===0)return m;
  const dx=target.x-m.x,dz=target.z-m.z,distance=Math.hypot(dx,dz);
- if(distance<1e-7)return {...m,x:target.x,z:target.z,moving:false};
- if(dt===0)return {...m}; // No pose or heading reset for duplicate/stale frame timestamps.
+ if(distance<1e-7){m.x=target.x;m.z=target.z;m.moving=false;return m;}
  const travelled=Math.min(distance,speed*Math.min(dt,.1));
- return {...m,x:m.x+dx/distance*travelled,z:m.z+dz/distance*travelled,heading:Math.atan2(dx,dz),walkMeters:((m.walkMeters??0)+travelled)%(WALK_CYCLE_METERS*(m.size??1)),moving:travelled>0};
+ m.x=travelled===distance?target.x:m.x+dx/distance*travelled;
+ m.z=travelled===distance?target.z:m.z+dz/distance*travelled;
+ m.heading=Math.atan2(dx,dz);m.walkMeters=((m.walkMeters??0)+travelled)%(WALK_CYCLE_METERS*(m.gaitScale??m.size??1));m.moving=travelled>0;return m;
 }
+// Preserve the normalized visual gait phase when the rendered profile changes scale.
+export function setGaitScale(m,scale){
+ if(!Number.isFinite(scale)||scale<=0)throw Error('Invalid visual gait scale');
+ const prev=m.gaitScale??m.size??1;if(scale!==prev)m.walkMeters=((m.walkMeters??0)/(WALK_CYCLE_METERS*prev)%1)*WALK_CYCLE_METERS*scale;m.gaitScale=scale;
+}
+export function advanceLocomotion(m,target,dt,speed=WALK_SPEED){return advanceLocomotionInto({...m},target,dt,speed);}
 export function timePlan(rate,settled){
  if(!TIME_RATES.includes(rate))throw Error('Invalid time rate');
  return rate===1?{ticks:settled?1:0,snapshot:false}:{ticks:rate,snapshot:true};

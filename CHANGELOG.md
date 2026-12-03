@@ -1,3 +1,6 @@
+### Développement 0.0.49 — FLUIDITAS C (MOTILITAS, candidat non distribué)
+Projection continue instrumentée, échelle de phase de marche corrigée, horloge visuelle bornée, cache de couleurs des instances et réduction des allocations. 192 tests ARKHÉ, 8 recettes DOM, benchmark CPU à effectif fixe ; WebGL réel et pin non promus. Voir [rapport MOTILITAS](docs/FLUIDITAS-C.md).
+
 ### 0.0.48 — IDENTITAS (candidat partiel)
 Identité biologique native visible dans les sélecteurs et le contexte, effectifs par sexe, repères 3D désactivables, masqués en vue optique humaine/animale. Modèles historiques inchangés ; refonte anatomique différenciée attendue de [MORPHOS#2](https://github.com/PsiGuardian/MORPHOS/issues/2). Voir [rapport IDENTITAS](docs/IDENTITAS.md).
 

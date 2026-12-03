@@ -377,5 +377,9 @@
   "perf-nativeRoundTrip": "Aller-retour port natif",
   "perf-projection": "Projection et interface",
   "commandStale": "Commande annulée : contexte ou cible modifiés.",
-  "commandUncertain": "Résultat natif non confirmé. Simulation suspendue ; état affiché potentiellement obsolète. Reprendre une sauvegarde vérifiée ou créer un nouveau monde (les changements non sauvegardés peuvent être perdus)."
+  "commandUncertain": "Résultat natif non confirmé. Simulation suspendue ; état affiché potentiellement obsolète. Reprendre une sauvegarde vérifiée ou créer un nouveau monde (les changements non sauvegardés peuvent être perdus).",
+  "perfMotionHumans": "Humains en convergence",
+  "perfMotionAnimals": "Animaux en convergence",
+  "perfMotionWait": "Attente de convergence observée",
+  "perfMotionLast": "Dernière attente terminée"
 }

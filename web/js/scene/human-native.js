@@ -20,17 +20,17 @@ export function createNativeRenderFeed(){
 export function createHumanNative(T,feed,scene){
  check(scene?.isObject3D,'scene required');
  const geometries=new Map(),batches=new Map(),material=new T.MeshStandardMaterial({color:0xffffff,roughness:.88});
- const local=new T.Matrix4(),world=new T.Matrix4(),sceneInverse=new T.Matrix4(),color=new T.Color();
+ const local=new T.Matrix4(),world=new T.Matrix4(),sceneInverse=new T.Matrix4(),instance=new T.Matrix4(),color=new T.Color();
  function geometry(key){if(!geometries.has(key)){const [kind,lod]=key.split(':'),m=humanUnitMesh(kind,lod),g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(m.positions,3));g.setAttribute('normal',new T.Float32BufferAttribute(m.normals,3));g.setIndex(m.indices);g.computeBoundingSphere();geometries.set(key,g);}return geometries.get(key);}
  let frameOpen=false;
  function beginFrame(){check(!frameOpen,'nested frame');frameOpen=true;scene.updateWorldMatrix(true,false);sceneInverse.copy(scene.matrixWorld).invert();for(const b of batches.values())b.used=0;}
- function allocate(key,capacity){const mesh=new T.InstancedMesh(geometry(key),material,capacity);mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);mesh.count=0;mesh.receiveShadow=true;mesh.frustumCulled=false;mesh.raycast=()=>{};mesh.name='MORPHOS:'+key;scene.add(mesh);return {mesh,capacity,used:0};}
+ function allocate(key,capacity){const mesh=new T.InstancedMesh(geometry(key),material,capacity);mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);mesh.count=0;mesh.receiveShadow=true;mesh.frustumCulled=false;mesh.raycast=()=>{};mesh.name='MORPHOS:'+key;scene.add(mesh);const colors=new Uint32Array(capacity);colors.fill(0xffffffff);return {mesh,capacity,used:0,colors,colorDirty:false};}
  function append(key,matrix,c){
   let b=batches.get(key);if(!b){b=allocate(key,32);batches.set(key,b);}
-  if(b.used===b.capacity){const n=allocate(key,b.capacity*2);n.used=b.used;n.mesh.instanceMatrix.array.set(b.mesh.instanceMatrix.array);if(b.mesh.instanceColor){n.mesh.instanceColor=new T.InstancedBufferAttribute(new Float32Array(n.capacity*3),3);n.mesh.instanceColor.setUsage(T.DynamicDrawUsage);n.mesh.instanceColor.array.set(b.mesh.instanceColor.array);}b.mesh.removeFromParent();b.mesh.dispose();b=n;batches.set(key,b);}
-  b.mesh.setMatrixAt(b.used,matrix);b.mesh.setColorAt(b.used,color.setHex(c));b.used++;
+  if(b.used===b.capacity){const n=allocate(key,b.capacity*2);n.used=b.used;n.colors.set(b.colors);n.mesh.instanceMatrix.array.set(b.mesh.instanceMatrix.array);if(b.mesh.instanceColor){n.mesh.instanceColor=new T.InstancedBufferAttribute(new Float32Array(n.capacity*3),3);n.mesh.instanceColor.setUsage(T.DynamicDrawUsage);n.mesh.instanceColor.array.set(b.mesh.instanceColor.array);}b.mesh.removeFromParent();b.mesh.dispose();b=n;batches.set(key,b);}
+  b.mesh.setMatrixAt(b.used,matrix);if(b.colors[b.used]!==c){b.mesh.setColorAt(b.used,color.setHex(c));b.colors[b.used]=c;b.colorDirty=true;}b.used++;
  }
- function endFrame(){check(frameOpen,'frame not open');for(const b of batches.values()){b.mesh.count=b.used;b.mesh.visible=b.used>0;if(b.used){b.mesh.instanceMatrix.needsUpdate=true;b.mesh.instanceColor.needsUpdate=true;}}frameOpen=false;}
+ function endFrame(){check(frameOpen,'frame not open');for(const b of batches.values()){b.mesh.count=b.used;b.mesh.visible=b.used>0;if(b.used){b.mesh.instanceMatrix.needsUpdate=true;if(b.colorDirty)b.mesh.instanceColor.needsUpdate=true;b.colorDirty=false;}}frameOpen=false;}
  const profile=actor=>{const p=feed.get('human',actor.agentId);check(p?.geometry?.profile&&p.geometryStatus==='available','human geometry unavailable');return p.geometry.profile;};
  function compile(m,p){if(m.profile===p)return;m.profile=p;m.rig=compileHuman3D(p);m.buffer=new Float64Array(m.rig.layout('near').matrixCount*16);m.staticLayout=null;}
  function build(root,actor){const model=new T.Group();model.userData.morphosNative=true;root.add(model);const m={model,profile:null,held:null,heldKey:null,lod:'mid',staticLayout:null};compile(m,profile(actor));return m;}
@@ -45,7 +45,7 @@ export function createHumanNative(T,feed,scene){
   if(cacheable&&m.staticLayout?.lod===lod&&m.staticLayout.held===held){({pose,layout}=m.staticLayout);}
   else{pose=episode&&!moving?humanoidPose(p,{moving:false,episode,phase,held}):humanActionPose(p,{action:moving?'walk':held?'carry':'idle',distance,phase:cycle});layout=m.rig.write(pose,{lod,buffer:m.buffer});m.staticLayout=cacheable?{lod,held,pose,layout}:null;}
   m.model.updateWorldMatrix(true,false);world.multiplyMatrices(sceneInverse,m.model.matrixWorld);
-  const instance=new T.Matrix4();for(const x of layout.instances)append(x.meshKey,instance.multiplyMatrices(world,readMatrix(m.buffer,x.matrixIndex)),x.color);
+  for(const x of layout.instances)append(x.meshKey,instance.multiplyMatrices(world,readMatrix(m.buffer,x.matrixIndex)),x.color);
   const part=parts?.length===1?parts[0]:null,key=part?JSON.stringify(part):null;
   if(key!==m.heldKey){removeHeld(m);if(part){const {bounds}=nativePartShape(part,{held:true}),dims=bounds.max.map((v,i)=>v-bounds.min[i]);m.held=new T.Mesh(new T.BoxGeometry(...dims),new T.MeshStandardMaterial({color:0x70736b,roughness:.92}));m.held.userData.placement='visual-socket-not-physical-grip';m.model.add(m.held);}m.heldKey=key;}
   if(m.held){const socket=layout.sockets.find(x=>x.id==='gripR');m.held.matrixAutoUpdate=false;m.held.matrix.copy(readMatrix(m.buffer,socket.matrixIndex));m.held.matrixWorldNeedsUpdate=true;}
