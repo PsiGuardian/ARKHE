@@ -439,5 +439,12 @@
   "potestasSchedules": "Programmes natifs",
   "potestasAdded": "Programmes apparus",
   "potestasRemoved": "Programmes retirés de la projection",
-  "potestasLegend": "Anneaux : cyan = devis, violet = programme natif, or = sélection (hors influence)."
+  "potestasLegend": "Anneaux : cyan = devis, violet = programme natif, or = sélection (hors influence).",
+  "vigilanceTitle": "Chronique du Veilleur",
+  "vigilanceNote": "Reçus ciblés, changements échantillonnés et souvenirs natifs distincts. Aucune causalité établie.",
+  "vigilanceReceiptTitle": "Reçus directs (identifiants connus)",
+  "vigilanceActionTitle": "Changements observés",
+  "vigilanceWitnessTitle": "Souvenirs de témoins et récits ECHO",
+  "vigilance-witness": "Souvenir de témoin",
+  "vigilance-testimony": "Témoignage rapporté"
 }

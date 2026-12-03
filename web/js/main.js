@@ -111,7 +111,8 @@ const custos=mountCustos(document,{entries:quickEntries,changed:refresh,selectTa
  let next=null;try{next=quickOffer(custos.values());}catch{}if(!sameCustosQuote(offer,next)){message('custosStale');return;}
  await sendWave({kind:'wave',spec:offer.spec});
 },false,{target:true}),syncOptions:(sel,actors,key)=>{syncChildren(sel,new Option(t('none'),''),...actors.map(a=>new Option(identityLabel(a,t),a.key)));syncSelectValue(sel,key);}});
-const potestas=mountPotestas(document,{entries:quickEntries,changed:refresh,prepare:id=>{
+let favoriteStorage=null;try{favoriteStorage=localStorage;}catch{}
+const potestas=mountPotestas(document,{entries:quickEntries,storage:favoriteStorage,changed:refresh,prepare:id=>{
  if(!portal.closed||!obs.selected||failed||sessions.uncertain||uiBusy()||document.hidden||obs.mode==='eyes'||animalMode==='eyes')return;
  if(custos.prepare(id)){imperium.show('influence');refresh();$('custosPower').focus({preventScroll:true});}
 }});
@@ -122,7 +123,7 @@ function refreshCustos(ready,a,subjective){
  custos.sync({visible,enabled,actors,selected:a?.key,offer,error,activity:visible&&a?`${t('custosObserved')}: ${t(a.action)} · T${view.tick}`:'',receipt:last?`${t('custosLastReceipt')}: T${last.tick} · ${last.components.join(' + ')} · ${last.cost} E`:'',t});
  if(visible&&!custos.laboratory){resonanceConsole.placePlot($('custosPreview'));resonanceConsole.render(previewModel(actors,a?.agentId,offer?.spec,offer?.plan,view?.waveFronts??[]),t,false);}
  else resonanceConsole.placePlot(null);
- const markers=potestas.sync({view,actor:a,offer:custos.offer,visible:!subjective&&ready&&portal.closed,ready:enabled,selectedPower:custos.values().id,quick:visible&&!custos.laboratory,t});
+ const markers=potestas.sync({view,actor:a,offer:custos.offer,visible:!subjective&&ready&&portal.closed&&!document.hidden,ready:enabled,selectedPower:custos.values().id,quick:visible&&!custos.laboratory,t,journal:subjective?[]:resonanceConsole.rows(),uncertain:sessions.uncertain});
  scene?.setWaveMarkers(markers.draft,markers.active);
 }
 function waveOptions(){const old=$('wavePreset').value;syncChildren($('wavePreset'),...filterWaves(WAVE_CATALOG,EXECUTABLE_WAVES,{family:$('waveFamily').value,...resonanceConsole.filters()}).map(x=>new Option(`${x.id} — ${x.name}${EXECUTABLE_WAVES.includes(x.id)?' •':''}`,x.id)));if([...$('wavePreset').options].some(o=>o.value===old))syncSelectValue($('wavePreset'),old);}

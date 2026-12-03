@@ -27,6 +27,7 @@ export class InterventionLog{
   const r=result?.receipt,v=result?.view;if(!r||!Number.isSafeInteger(v?.tick)||!['wave','waveCancel','frontCancel'].includes(kind))return false;
   if(kind==='wave'&&(!Number.isFinite(r.cost)||!Array.isArray(r.components)))return false;
   const row={kind,tick:v.tick,id:r.id??r.eventId??null,...(kind==='wave'?{cost:r.cost,components:[...r.components],targets:r.version===3?null:r.targetIds?.length??null,quota:r.version===3?r.quota:null}:{})};
+  if(kind==='wave'&&r.version!==3&&Array.isArray(r.targetIds))row.targetIds=[...r.targetIds];
   this.#rows.push(row);if(this.#rows.length>this.#limit)this.#rows.shift();return true;
  }
  restore(rows){this.#rows=structuredClone(rows.slice(-this.#limit));}
@@ -99,14 +100,38 @@ export class PotestasTrace{
   this.#ids=ids;this.#tick=view.tick;return this.#notice;
  }
 }
-export function mountPotestas(doc,{entries,prepare,changed}){
+// World-scoped presentation preferences. Empty favorites are a valid choice.
+export function favoriteStorageKey(world){return 'arkhe-favorites-v1:'+world;}
+export function loadFavorites(storage,world,entries){try{const ids=JSON.parse(storage.getItem(favoriteStorageKey(world)));if(Array.isArray(ids))return favoritePowers(entries,ids);}catch{}return favoritePowers(entries,['Χ01','Χ05','Ψ03']);}
+export function storeFavorites(storage,world,entries,ids){try{storage.setItem(favoriteStorageKey(world),JSON.stringify(favoritePowers(entries,ids)));return true;}catch{return false;}}
+// Existing ECHO records, not inferred witnesses. No linkage to an emission ID.
+export function vigilanceRows(view,actor,journal){
+ if(!view||!actor)return {receipts:[],witnesses:[]};
+ const receipts=journal.filter(r=>r.kind==='wave'&&r.targetIds?.includes(actor.agentId)).slice(-16).reverse();
+ const witnesses=(view.echo?.agents??[]).flatMap(a=>(a.records??[]).filter(r=>r.subject===actor.agentId&&['witness','testimony'].includes(r.mode)).map(r=>({observer:a.agentId,originTick:r.originTick,heardTick:r.heardTick,mode:r.mode,kind:r.kind}))).sort((a,b)=>b.originTick-a.originTick||a.observer-b.observer).slice(0,16);
+ return {receipts,witnesses};
+}
+// Sample action changes only for the continuously selected visible individual.
+export class VigilanceTrace{
+ #sample=null;#rows=[];
+ reset(){this.#sample=null;this.#rows=[];}
+ observe(view,actor,visible){
+  if(!visible||!view||!actor){this.reset();return [];}
+  const next={world:view.worldId,key:actor.key,tick:view.tick,action:actor.action},p=this.#sample;
+  if(!p||p.world!==next.world||p.key!==next.key||next.tick<p.tick)this.reset();
+  else if(p.action!==next.action&&typeof p.action==='string'&&typeof next.action==='string'){this.#rows.push({fromTick:p.tick,tick:next.tick,from:p.action,to:next.action});if(this.#rows.length>16)this.#rows.shift();}
+  this.#sample=next;return this.#rows.map(r=>({...r})).reverse();
+ }
+}
+export function mountPotestas(doc,{entries,prepare,changed,storage=null}){
  const by=id=>doc.getElementById(id),bar=by('potestasBar'),buttons=by('potestasFavorites'),toggle=by('potestasFavorite'),trace=new PotestasTrace();
- let favorites=favoritePowers(entries,['Χ01','Χ05','Ψ03']),enabled=false,power='',buttonIds='';
+ let favorites=favoritePowers(entries,['Χ01','Χ05','Ψ03']),enabled=false,power='',buttonIds='',world=null,storageFailed=false;const vigilance=new VigilanceTrace();
  function choose(id){if(enabled&&favorites.includes(id))prepare(id);}
- toggle.onclick=()=>{if(toggle.disabled)return;favorites=favorites.includes(power)?favorites.filter(id=>id!==power):favoritePowers(entries,[...favorites,power]);changed();};
+ toggle.onclick=()=>{if(toggle.disabled)return;favorites=favorites.includes(power)?favorites.filter(id=>id!==power):favoritePowers(entries,[...favorites,power]);storageFailed=!storeFavorites(storage,world,entries,favorites);changed();};
  doc.addEventListener('keydown',e=>{if(e.target!==by('viewport')||!e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.repeat)return;const id=favorites[Number(e.code?.match(/^Digit([1-4])$/)?.[1])-1];if(enabled&&id){e.preventDefault();choose(id);}});
  function put(id,value){const n=by(id);if(n.textContent!==value)n.textContent=value;}
- return Object.freeze({reset:()=>trace.reset(),sync({view,actor,offer,visible,ready,selectedPower,quick,t}){
+ return Object.freeze({reset:()=>{trace.reset();vigilance.reset();},sync({view,actor,offer,visible,ready,selectedPower,quick,t,journal=[],uncertain=false}){
+  if(view&&world!==view.worldId){world=view.worldId;favorites=loadFavorites(storage,world,entries);storageFailed=false;}
   enabled=visible&&ready&&!!actor;power=selectedPower;bar.hidden=!visible||!actor;const key=JSON.stringify(favorites);
   if(buttonIds!==key){buttonIds=key;buttons.replaceChildren(...favorites.map(id=>{const b=doc.createElement('button');b.type='button';b.dataset.power=id;b.onclick=()=>choose(id);return b;}));}
   [...buttons.children].forEach((b,i)=>{const label=favorites[i]+' · '+t('custos-'+favorites[i]);if(b.textContent!==label)b.textContent=label;b.disabled=!enabled;b.setAttribute('aria-keyshortcuts','Alt+'+(i+1));b.title=label+' · Alt+'+(i+1);});
@@ -116,6 +141,11 @@ export function mountPotestas(doc,{entries,prepare,changed}){
   put('potestasResistance',m.resistance===null?'':`${t('trait-resistance')}: ${m.resistance}%`);
   put('potestasActive',m.rows.length?m.rows.map(e=>`${e.action} · ${e.effectiveIntensity??'—'} / ${e.intensity??'—'} · T${e.startTick??'—'} → T${e.endTick??'—'}`).join(' / '):'');
   put('potestasNotice',note?`T${note.tick} · ${t('potestasAdded')}: ${note.added} · ${t('potestasRemoved')}: ${note.removed}`:'');
+  const observed=vigilance.observe(view,actor,visible&&!uncertain),history=visible?vigilanceRows(view,actor,journal):{receipts:[],witnesses:[]};
+  put('vigilanceReceipts',history.receipts.map(r=>`T${r.tick} · ${r.components.join(' + ')} · ${r.cost} E · #${r.targetIds.join(', #')}`).join('\n')||'');
+  put('vigilanceActions',observed.map(r=>`T${r.fromTick} → T${r.tick} · ${t(r.from)} → ${t(r.to)}`).join('\n'));
+  put('vigilanceWitnesses',history.witnesses.map(r=>`T${r.originTick} / T${r.heardTick} · #${r.observer} · ${t('vigilance-'+r.mode)} · ${r.kind}`).join('\n'));
+  put('vigilanceStatus',quick&&uncertain?t('commandUncertain'):visible&&storageFailed?t('portalPreferenceUnavailable'):'');
   return m;
  }});
 }

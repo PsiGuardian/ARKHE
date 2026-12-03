@@ -1,3 +1,6 @@
+### Développement 0.0.51 — CUSTOS C (VIGILANTIA, candidat non distribué)
+Favoris isolés par monde, identités des cibles directes dans MEMORIA, chronique échantillonnée et souvenirs ECHO en lecture seule. 227 tests ARKHÉ, 28 recettes DOM ; WebGL et IndexedDB intégrés ouverts. Voir [rapport VIGILANTIA](docs/CUSTOS-C.md).
+
 ### Développement 0.0.51 — CUSTOS B (POTESTAS, candidat non distribué)
 Favoris contextuels, préparation collective native, marqueurs de devis et programmes, résistance et notifications observationnelles. 222 tests ARKHÉ, 28 recettes DOM ; WebGL ouvert. Voir [rapport POTESTAS](docs/CUSTOS-B.md).
 

@@ -16,9 +16,9 @@ with sync_playwright() as p:
 window.ui=mountImperium(document);window.calls=[];window.prepared=[];
 window.entries=['Χ01','Χ05','Ψ03','Λ09','Χ02'].map(id=>({id,name:id}));
 window.q=mountCustos(document,{entries,changed:()=>{},selectTarget:()=>{},submit:offer=>calls.push(offer),syncOptions:(sel,actors,key)=>{syncChildren(sel,new Option('—',''),...actors.map(a=>new Option(a.key,a.key)));syncSelectValue(sel,key);}});
-window.pot=mountPotestas(document,{entries,prepare:id=>{prepared.push(id);q.prepare(id);ui.show('influence');render();},changed:()=>render()});
-window.actor={key:'h1',agentId:1,x:0,z:0};window.view={worldId:'a',tick:0,actors:[actor],psyche:{profiles:[{agentId:1,resistance:25}]},resonanceActive:[]};window.offer={worldId:'a',tick:0,key:'h1',spec:{target:{radius:0}},plan:{version:2,targetIds:[1],cost:6,startTick:0,endTick:1}};
-window.render=(visible=true,ready=true)=>{q.sync({visible:visible&&ui.active==='influence',enabled:ready,actors:[actor],selected:'h1',offer,t:k=>dict[k]??k});return pot.sync({view,actor,offer:q.offer,visible,ready,selectedPower:q.values().id,quick:ui.active==='influence'&&!q.laboratory,t:k=>dict[k]??k});};render();
+window.pref=new Map();window.pot=mountPotestas(document,{entries,storage:{getItem:k=>pref.get(k)??null,setItem:(k,v)=>pref.set(k,v)},prepare:id=>{prepared.push(id);q.prepare(id);ui.show('influence');render();},changed:()=>render()});
+window.actor={key:'h1',agentId:1,x:0,z:0,action:'rest'};window.view={worldId:'a',tick:0,actors:[actor],psyche:{profiles:[{agentId:1,resistance:25}]},resonanceActive:[]};window.offer={worldId:'a',tick:0,key:'h1',spec:{target:{radius:0}},plan:{version:2,targetIds:[1],cost:6,startTick:0,endTick:1}};
+window.render=(visible=true,ready=true)=>{q.sync({visible:visible&&ui.active==='influence',enabled:ready,actors:[actor],selected:'h1',offer,t:k=>dict[k]??k});return pot.sync({view,actor,offer:q.offer,visible,ready,selectedPower:q.values().id,quick:ui.active==='influence'&&!q.laboratory,t:k=>dict[k]??k,journal:[{kind:'wave',tick:0,targetIds:[1],components:['Χ05'],cost:6}]});};render();
 ''')
         assert page.locator('#potestasBar').is_visible();assert page.locator('#potestasFavorites button').count()==3
         assert page.locator('#potestasBar').bounding_box()['width']<=w
@@ -32,5 +32,8 @@ window.render=(visible=true,ready=true)=>{q.sync({visible:visible&&ui.active==='
         assert '25%' in page.locator('#potestasResistance').inner_text();assert 'T1' in page.locator('#potestasActive').inner_text();assert '1' in page.locator('#potestasNotice').inner_text()
         page.evaluate('render(false)');assert page.locator('#potestasBar').is_hidden();assert page.locator('#potestasActive').inner_text()=='';assert page.locator('#potestasNotice').inner_text()=='';assert page.locator('#potestasResistance').inner_text()==''
         page.locator('#viewport').focus();page.keyboard.press('Alt+Digit1');assert page.evaluate('prepared.length===2 && calls.length===0')
+        page.evaluate("render();actor={...actor,action:'explore'};view={...view,tick:2,actors:[actor],echo:{agents:[{agentId:2,records:[{subject:1,originTick:1,heardTick:1,kind:'motor-dance',mode:'witness'}]}]}};render()")
+        page.locator('#vigilance summary').click();assert '#1' in page.locator('#vigilanceReceipts').inner_text();assert 'T1 → T2' in page.locator('#vigilanceActions').inner_text();assert '#2' in page.locator('#vigilanceWitnesses').inner_text()
+        page.evaluate('render(false)');assert all(page.locator('#'+k).text_content()=='' for k in ['vigilanceReceipts','vigilanceActions','vigilanceWitnesses'])
         assert not errors,errors;print(f'{w}x{h}: favorites, preparation only, radius, keyboard, native schedules and privacy PASS');page.close()
     browser.close()

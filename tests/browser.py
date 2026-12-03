@@ -35,6 +35,8 @@ try:
             page.locator('#custosPower').select_option('Χ05');assert ' E' in page.locator('#custosQuote').inner_text();assert page.locator('#custosEmit').is_enabled()
             page.locator('#custosPreview summary').click();assert page.locator('#custosPreview svg circle').count()>0
             page.locator('#custosEmit').click();page.wait_for_function("document.querySelector('#custosReceipt').textContent.includes('Χ05')");assert page.locator('#potestasActive').inner_text();assert page.locator('#potestasResistance').inner_text()
+            page.locator('#vigilance summary').click();assert '#' in page.locator('#vigilanceReceipts').inner_text()
+            page.locator('#imperium-tab-observation').click();page.locator('[data-mode=eyes]').click();assert page.locator('#vigilanceReceipts').text_content()=='';page.locator('[data-mode=free]').click();page.locator('#imperium-tab-influence').click()
             page.locator('#custosLab').click();assert page.locator('#resonancePanel').is_visible();assert page.locator('#custosQuick').is_hidden()
             page.locator('#custosGame').click();assert page.locator('#custosQuick').is_visible()
             page.locator('#imperium-tab-world').click();page.locator('#lang').select_option('en');page.wait_for_function("document.documentElement.lang === 'en'")

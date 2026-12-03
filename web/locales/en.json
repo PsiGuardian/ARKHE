@@ -439,5 +439,12 @@
   "potestasSchedules": "Native schedules",
   "potestasAdded": "Schedules appeared",
   "potestasRemoved": "Schedules no longer projected",
-  "potestasLegend": "Rings: cyan = quote, purple = native schedule, gold = selection (outside influence)."
+  "potestasLegend": "Rings: cyan = quote, purple = native schedule, gold = selection (outside influence).",
+  "vigilanceTitle": "Watcher chronicle",
+  "vigilanceNote": "Targeted receipts, sampled changes and native memories are distinct. No causality established.",
+  "vigilanceReceiptTitle": "Direct receipts (known identifiers)",
+  "vigilanceActionTitle": "Observed changes",
+  "vigilanceWitnessTitle": "ECHO witness memories and accounts",
+  "vigilance-witness": "Witness memory",
+  "vigilance-testimony": "Reported testimony"
 }
