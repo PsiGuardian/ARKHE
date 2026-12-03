@@ -406,5 +406,13 @@
   "portalFatal": "Initialization failed. Reload the page after resolving the issue.",
   "portalSeedInvalid": "Invalid seed: integer from 0 to 4,294,967,295.",
   "portalEmpty": "No checkpoints saved on this device.",
-  "portalStorageUnavailable": "Local library unavailable. Creation and import remain possible."
+  "portalStorageUnavailable": "Local library unavailable. Creation and import remain possible.",
+  "portalLatest": "Select latest checkpoint",
+  "portalReturn": "Save and return to entry",
+  "portalConfirmReturn": "Pause the world, create a verified named checkpoint, then return to the entry screen?",
+  "portalReturnPoint": "Return to portal",
+  "portalReturnUnavailable": "Cannot return: a verified checkpoint is required. The world remains paused.",
+  "portalPreferenceUnavailable": "Preferences could not be saved on this device.",
+  "portalHintSelect": "Select a living being in the scene or open Observation. You can explore without intervening.",
+  "portalHintSelected": "A living being is selected. Open Observation, or Influence to inspect available capabilities. Effects are not guaranteed."
 }

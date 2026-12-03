@@ -27,7 +27,7 @@ export async function saveRecord(id,name,save,journal=[],now=Date.now()){
  if(typeof id!=='string'||!id||id.length>100||!nat(now))throw Error('Invalid save record');const info=checkpointInfo(save),automatic=id===AUTO_SLOT;
  if(!automatic&&id.startsWith('auto:'))throw Error('Reserved save ID');const json=JSON.stringify(await packSave(save,journal));return {id:automatic?'auto:'+info.worldId:id,name:saveName(name),...info,automatic,updatedAt:now,bytes:bytes(json).length,journalCount:journal.length,json};
 }
-export function planWrite(records,record){const prior=records.find(r=>r.id===record.id);if(prior&&prior.worldId!==record.worldId)throw Error('Checkpoint identity collision');const other=records.filter(r=>r.id!==record.id);if(!record.automatic&&other.filter(r=>!r.automatic).length>=MAX_NAMED_SAVES)throw Error('Named save limit reached');if(other.reduce((n,r)=>n+r.bytes,0)+record.bytes>MAX_LIBRARY_BYTES)throw Error('Save library exceeds 96 MiB');return record;}
+export function planWrite(records,record,{exclusive=false}={}){const prior=records.find(r=>r.id===record.id);if(exclusive&&prior)throw Error('Checkpoint already exists');if(prior&&prior.worldId!==record.worldId)throw Error('Checkpoint identity collision');const other=records.filter(r=>r.id!==record.id);if(!record.automatic&&other.filter(r=>!r.automatic).length>=MAX_NAMED_SAVES)throw Error('Named save limit reached');if(other.reduce((n,r)=>n+r.bytes,0)+record.bytes>MAX_LIBRARY_BYTES)throw Error('Save library exceeds 96 MiB');return record;}
 export function metadata(records){return records.map(({id,name,tick,worldId,profile,population,automatic,updatedAt,bytes,journalCount})=>({id,name,tick,worldId,profile,population,automatic,updatedAt,bytes,journalCount})).sort((a,b)=>b.updatedAt-a.updatedAt||a.id.localeCompare(b.id));}
 export function worldGroups(entries){const groups=new Map();for(const e of entries){if(!groups.has(e.worldId))groups.set(e.worldId,[]);groups.get(e.worldId).push(e);}return [...groups].map(([worldId,points])=>({worldId,name:points.find(p=>!p.automatic)?.name??worldId,points}));}
 export class AutoSaveClock{
@@ -46,7 +46,15 @@ export async function openSaveLibrary(indexedDB=globalThis.indexedDB){
  async function transaction(mode,fn){const tx=db.transaction('saves',mode),finished=done(tx);try{const result=await fn(tx.objectStore('saves'));await finished;return result;}catch(e){try{tx.abort();}catch{}await finished.catch(()=>{});throw e;}}
  async function read(id){const record=await transaction('readonly',store=>request(store.get(id)));if(!record)throw Error('Save not found');const envelope=JSON.parse(record.json),data=await unpackSave(envelope),info=checkpointInfo(data.save);if(info.worldId!==record.worldId||info.tick!==record.tick)throw Error('Checkpoint metadata mismatch');return {envelope,data};}
  return {list:()=>transaction('readonly',async store=>metadata(await request(store.getAll()))),
-  put:async(id,name,save,journal=[])=>{const record=await saveRecord(id,name,save,journal);return transaction('readwrite',async store=>{planWrite(await request(store.getAll()),record);await request(store.put(record));return record.id;});},
+  put:async(id,name,save,journal=[],options={})=>{const record=await saveRecord(id,name,save,journal);return transaction('readwrite',async store=>{planWrite(await request(store.getAll()),record,options);await request(store.put(record));return record.id;});},
   get:async id=>(await read(id)).data,export:async id=>(await read(id)).envelope,
   remove:id=>transaction('readwrite',store=>request(store.delete(id))),close:()=>db.close()};
+}
+
+// Explicit return never replaces the automatic slot or removes an older checkpoint.
+export async function saveReturnCheckpoint(library,id,name,save,journal){
+ if(!library||typeof id!=='string'||!id||id===AUTO_SLOT||id.startsWith('auto:'))throw Error('Return requires a named checkpoint');
+ const written=await library.put(id,name,save,journal,{exclusive:true}),verified=await library.get(written);
+ if(written!==id||JSON.stringify(verified.save)!==JSON.stringify(save)||JSON.stringify(verified.journal)!==JSON.stringify(journal))throw Error('Return checkpoint mismatch');
+ return written;
 }

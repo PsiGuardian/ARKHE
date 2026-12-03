@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {parsePortalSeed} from '../web/js/imperium.js';
 import {SessionSlot} from '../web/js/tempus.js';
 import {CURRENT_WORLD_PROFILE} from '../web/js/release.js';
-import {packSave,unpackSave,checkpointInfo} from '../web/js/save-library.js';
+import {packSave,unpackSave,checkpointInfo,saveReturnCheckpoint} from '../web/js/save-library.js';
 import {ZetaClient,createSessionProtocol} from '../../ZETA/src/sdk.js';
 import {dependencies} from '../../Coupling/adapters/zeta/bootstrap.js';
 import {DominiumSession} from '../../Coupling/src/dominium-session.js';
@@ -33,5 +33,14 @@ test('native entry: explicit new worlds with boundary seeds and verified restora
  const prior=(await slot.invoke('step',2)).view,saved=await slot.invoke('save'),envelope=await packSave(saved);await start(second,'portalis-b','4294967295');assert.equal(view.tick,0);assert.equal(view.worldId,'portalis-b');assert.equal(first.closed,1);const b=await slot.invoke('save');assert.equal(b.psyche.zetaCheckpoint.engine.config.seed,4294967295);
  await assert.rejects(unpackSave({...envelope,digest:'0'.repeat(64)}),/checksum/);assert.deepEqual(await slot.invoke('save'),b);
  const data=await unpackSave(envelope);assert.equal(checkpointInfo(data.save).worldId,'portalis-a');await slot.replace(()=>restore,h=>h.restore(data.save),accept);assert.equal(second.closed,1);assert.deepEqual(view,prior);assert.deepEqual(await slot.invoke('save'),saved);
+ }finally{slot.close();}
+});
+
+test('native REDITUS keeps a confirmed world until the next admission, then restores its exact checkpoint',async()=>{
+ const slot=new SessionSlot(),first=open('reditus-first'),refused=open('reditus-refused'),second=open('reditus-second'),restored=open('reditus-restored');let view;const accept=r=>{view=r.view;};const start=(connection,worldId,seed)=>slot.replace(()=>connection,h=>h.init({worldId,seed,width:12,height:12,...CURRENT_WORLD_PROFILE}),accept);
+ const points=new Map(),library={async put(id,name,s,j,options){assert.deepEqual(options,{exclusive:true});assert.ok(!points.has(id));points.set(id,await packSave(s,j));return id;},async get(id){return unpackSave(points.get(id));}};
+ try{await start(first,'reditus-a',27);const prior=(await slot.invoke('step',2)).view;view=prior;const checkpoint=await slot.invoke('save');await saveReturnCheckpoint(library,'return-a','Valley',checkpoint,[]);
+ await assert.rejects(slot.replace(()=>refused,h=>h.restore({}),accept));assert.equal(first.closed,0);assert.equal(refused.closed,1);assert.deepEqual(view,prior);assert.deepEqual(await slot.invoke('save'),checkpoint);
+ await start(second,'reditus-b',42);assert.equal(first.closed,1);assert.equal(view.tick,0);assert.equal(view.worldId,'reditus-b');const saved=await library.get('return-a');await slot.replace(()=>restored,h=>h.restore(saved.save),accept);assert.equal(second.closed,1);assert.deepEqual(view,prior);assert.deepEqual(await slot.invoke('save'),checkpoint);
  }finally{slot.close();}
 });

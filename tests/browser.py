@@ -34,6 +34,15 @@ try:
             page.locator('#imperium-tab-world').click();page.locator('#lang').select_option('en');page.wait_for_function("document.documentElement.lang === 'en'")
             assert page.locator('#individual').get_attribute('aria-label')=='Individual';page.locator('#imperium-tab-archives').click();assert page.locator('#reset').inner_text()=='New world'
             assert page.locator('#viewport').bounding_box()['height']>0
+            prior=page.locator('#state').inner_text();page.on('dialog',lambda dialog:dialog.accept())
+            page.locator('#portalReturn').click();page.wait_for_function("!document.querySelector('#portal').hidden && !document.querySelector('#portalLatest').disabled",timeout=30000)
+            assert page.evaluate("document.querySelector('#game').inert")
+            page.locator('#portalLatest').click();assert page.locator('#portalSaved').input_value()
+            page.locator('#portalResume').click();page.wait_for_function("document.querySelector('#portal').hidden && document.querySelector('#notice').hidden",timeout=30000)
+            assert page.locator('#state').inner_text()==prior and page.locator('canvas').count()==1
+            page.reload();page.wait_for_function("!document.querySelector('#portalNew').disabled",timeout=30000)
+            assert page.locator('#portalLang').input_value()=='en';assert page.locator('canvas').count()==0
+            assert page.locator('#portalLatest').is_enabled()
             assert not errors,errors;assert not remote,remote
             print(f'{width}x{height}: real rendering and OCULUS controls PASS');page.close()
         browser.close()

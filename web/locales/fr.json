@@ -406,5 +406,13 @@
   "portalFatal": "Initialisation impossible. Rechargez la page après correction.",
   "portalSeedInvalid": "Graine invalide : entier de 0 à 4 294 967 295.",
   "portalEmpty": "Aucun point sauvegardé sur cet appareil.",
-  "portalStorageUnavailable": "Bibliothèque locale indisponible. Création et import restent possibles."
+  "portalStorageUnavailable": "Bibliothèque locale indisponible. Création et import restent possibles.",
+  "portalLatest": "Sélectionner le dernier point",
+  "portalReturn": "Sauvegarder et retourner à l’accueil",
+  "portalConfirmReturn": "Mettre le monde en pause, créer une sauvegarde nommée vérifiée puis revenir à l’accueil ?",
+  "portalReturnPoint": "Retour au portail",
+  "portalReturnUnavailable": "Retour impossible : une sauvegarde vérifiée est nécessaire. Le monde reste en pause.",
+  "portalPreferenceUnavailable": "Préférences non enregistrées sur cet appareil.",
+  "portalHintSelect": "Sélectionnez un être vivant dans la scène ou ouvrez Observation. Vous pouvez explorer sans intervenir.",
+  "portalHintSelected": "Un être vivant est sélectionné. Consultez Observation, ou Influence pour examiner les capacités disponibles. Les effets ne sont pas garantis."
 }

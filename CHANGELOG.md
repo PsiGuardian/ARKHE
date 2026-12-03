@@ -1,3 +1,6 @@
+### Développement 0.0.50 — PORTALIS B (REDITUS, candidat non distribué)
+Retour après checkpoint nommé vérifié et exclusif, préférences locales, dernier point, guide contextuel et reprise répétée. 211 tests ARKHÉ, 12 recettes DOM, 561 empreintes runtime ; recette WebGL et COUPLING #5 ouvertes. Voir [rapport REDITUS](docs/PORTALIS-B.md).
+
 ### Développement 0.0.50 — PORTALIS A (LIMEN, candidat non distribué)
 Accueil, choix explicite création/reprise, graine autorisée, bibliothèque et import MEMORIA, réglages FR/EN, guide facultatif. 206 tests ARKHÉ, 12 recettes DOM ; recette WebGL ouverte et pins inchangés. Voir [rapport PORTALIS](docs/PORTALIS-A.md).
 
